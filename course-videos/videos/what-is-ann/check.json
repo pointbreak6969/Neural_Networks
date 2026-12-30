@@ -1,0 +1,417 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/fonts/lexend.woff2",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "what-is-ann",
+          "data-start": "0",
+          "data-duration": "47.26",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:51945/assets/fonts/lexend.woff2"
+      },
+      {
+        "code": "request_failed",
+        "severity": "error",
+        "message": "Failed to load assets/fonts/lexend.woff2: net::ERR_ABORTED",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "what-is-ann",
+          "data-start": "0",
+          "data-duration": "47.26",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:51945/assets/fonts/lexend.woff2"
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.626,
+        "selector": "#net",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -63,
+          "top": -63,
+          "right": 1653.9,
+          "bottom": 912.9,
+          "width": 1716.9,
+          "height": 975.9
+        },
+        "containerSelector": "#art",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 63,
+          "top": 63
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -63,
+          "y": -63,
+          "width": 1716.9,
+          "height": 975.9
+        },
+        "firstSeen": 2.626,
+        "lastSeen": 44.634,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.626,
+          7.877,
+          13.128,
+          18.379,
+          23.63,
+          44.634
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 44.634,
+        "selector": "#n-i0-t",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": -60.37,
+          "top": 154.39,
+          "right": 15.75,
+          "bottom": 307.16,
+          "width": 76.12,
+          "height": 152.77
+        },
+        "containerSelector": "#art",
+        "text": "6",
+        "fixHint": "Text is 76px x 153px inside 1920px x 1080px and overflows by up to 60px; widen the container to at least ~1980px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 60.37
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -60.37,
+          "y": 154.39,
+          "width": 76.12,
+          "height": 152.77
+        },
+        "firstSeen": 44.634,
+        "lastSeen": 44.634,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.634
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 44.634,
+        "selector": "#n-i0-t",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -60.37,
+          "top": 154.39,
+          "right": 15.75,
+          "bottom": 307.16,
+          "width": 76.12,
+          "height": 152.77
+        },
+        "containerSelector": "#root",
+        "text": "6",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 60.37
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -60.37,
+          "y": 154.39,
+          "width": 76.12,
+          "height": 152.77
+        },
+        "firstSeen": 44.634,
+        "lastSeen": 44.634,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.634
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 44.634,
+        "selector": "#n-i1-t",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -60.37,
+          "top": 1059.67,
+          "right": 15.75,
+          "bottom": 1212.44,
+          "width": 76.12,
+          "height": 152.77
+        },
+        "containerSelector": "#root",
+        "text": "7",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 60.37,
+          "bottom": 132.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -60.37,
+          "y": 1059.67,
+          "width": 76.12,
+          "height": 152.77
+        },
+        "firstSeen": 44.634,
+        "lastSeen": 44.634,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.634
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 44.634,
+        "selector": "#n-o-t",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1859.2,
+          "top": 596.71,
+          "right": 2169.94,
+          "bottom": 772.11,
+          "width": 310.74,
+          "height": 175.4
+        },
+        "containerSelector": "#art",
+        "text": "91%",
+        "fixHint": "Text is 311px x 175px inside 1920px x 1080px and overflows by up to 250px; widen the container to at least ~2170px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 249.94
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1859.2,
+          "y": 596.71,
+          "width": 310.74,
+          "height": 175.4
+        },
+        "firstSeen": 44.634,
+        "lastSeen": 44.634,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.634
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 44.634,
+        "selector": "#n-o-t",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1859.2,
+          "top": 596.71,
+          "right": 2169.94,
+          "bottom": 772.11,
+          "width": 310.74,
+          "height": 175.4
+        },
+        "containerSelector": "#root",
+        "text": "91%",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 249.94
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1859.2,
+          "y": 596.71,
+          "width": 310.74,
+          "height": 175.4
+        },
+        "firstSeen": 44.634,
+        "lastSeen": 44.634,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.634
+        ]
+      }
+    ],
+    "duration": 47.26,
+    "samples": [
+      2.626,
+      7.877,
+      13.128,
+      18.379,
+      23.63,
+      28.881,
+      34.132,
+      39.383,
+      44.634
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.626,
+      13.128,
+      23.63,
+      34.132,
+      44.634
+    ],
+    "checked": 89,
+    "passed": 89
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 379
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "da9f781e-5501-4287-899e-19bb157aa56d",
+    "revision": null,
+    "report": "D:\\code\\transformer\\course-videos\\videos\\what-is-ann\\.hyperframes\\artifacts\\checks\\da9f781e-5501-4287-899e-19bb157aa56d.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.8.191",
+    "latestVersion": "0.10.81",
+    "updateAvailable": true
+  }
+}

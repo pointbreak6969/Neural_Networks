@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.150
+Welcome to Neural Lab 3D.
+
+2
+00:00:02.450 --> 00:00:04.400
+An artificial neural network transforms
+
+3
+00:00:04.450 --> 00:00:06.250
+input numbers on the left
+
+4
+00:00:06.300 --> 00:00:07.950
+through glowing hidden neurons
+
+5
+00:00:08.000 --> 00:00:09.750
+to predict a probability on the right.
+
+6
+00:00:10.150 --> 00:00:12.250
+Blue fibers mean positive weights,
+
+7
+00:00:12.400 --> 00:00:14.420
+coral fibers mean negative weights,
+
+8
+00:00:14.480 --> 00:00:17.350
+and brighter gold orbs fire stronger signals.
+
+9
+00:00:18.200 --> 00:00:19.600
+Before training anything,
+
+10
+00:00:19.720 --> 00:00:21.500
+click Dataset in the top bar
+
+11
+00:00:21.550 --> 00:00:23.500
+to see the exact data you are working on.
+
+12
+00:00:23.950 --> 00:00:26.250
+Every row is one real example:
+
+13
+00:00:26.550 --> 00:00:29.650
+gold columns hold raw inputs like Income and City,
+
+14
+00:00:29.920 --> 00:00:33.200
+blue columns show scaled numbers entering Layer 0,
+
+15
+00:00:33.550 --> 00:00:36.100
+and green columns compare the true answer y
+
+16
+00:00:36.150 --> 00:00:38.880
+against the network's live prediction ŷ.
+
+17
+00:00:39.700 --> 00:00:43.000
+On the right is your live dataset and decision boundary.
+
+18
+00:00:43.220 --> 00:00:45.180
+Solid dots are training points,
+
+19
+00:00:45.280 --> 00:00:47.380
+hollow rings are validation points,
+
+20
+00:00:47.460 --> 00:00:50.950
+and the white line separates class 0 from class 1.
+
+21
+00:00:51.160 --> 00:00:54.500
+Click any point to send it through the 3D network,
+
+22
+00:00:54.640 --> 00:00:56.220
+or paint your own points.
+
+23
+00:00:57.100 --> 00:00:59.750
+Raw features with wildly different scales
+
+24
+00:00:59.800 --> 00:01:02.700
+stretch the loss surface into narrow canyons.
+
+25
+00:01:03.000 --> 00:01:05.820
+Open the Data tab to switch between Z-Score,
+
+26
+00:01:05.880 --> 00:01:07.980
+Min-Max, and Robust Scaling,
+
+27
+00:01:08.180 --> 00:01:10.050
+or inject an extreme outlier
+
+28
+00:01:10.120 --> 00:01:13.600
+and watch Robust IQR protect normal values.
+
+29
+00:01:14.500 --> 00:01:17.480
+Each neuron computes a weighted sum plus a bias,
+
+30
+00:01:17.720 --> 00:01:21.180
+then applies an activation like ReLU or Tanh.
+
+31
+00:01:21.680 --> 00:01:23.040
+Without non-linearity,
+
+32
+00:01:23.100 --> 00:01:25.800
+stacking layers collapses into one straight line.
+
+33
+00:01:26.150 --> 00:01:27.950
+Dark slate spheres show clipped dead ReLU
+
+34
+00:01:28.000 --> 00:01:30.250
+neurons outputting zero.
+
+35
+00:01:31.100 --> 00:01:34.180
+Those glowing cyan rings are Batch Normalization.
+
+36
+00:01:34.600 --> 00:01:36.650
+They recenter every hidden neuron
+
+37
+00:01:36.700 --> 00:01:38.780
+to zero mean and unit variance,
+
+38
+00:01:39.020 --> 00:01:41.600
+then rescale with learnable gamma and beta.
+
+39
+00:01:42.250 --> 00:01:44.520
+Toggle BatchNorm in the Network tab,
+
+40
+00:01:44.780 --> 00:01:47.380
+or switch to violet per-sample LayerNorm.
+
+41
+00:01:48.200 --> 00:01:50.120
+Press Step or Train in the top bar.
+
+42
+00:01:50.680 --> 00:01:52.880
+Cross-Entropy scores prediction error,
+
+43
+00:01:53.250 --> 00:01:55.550
+then crimson gradient pulses flow backward
+
+44
+00:01:55.600 --> 00:01:58.000
+through the chain rule to nudge every weight downhill.
+
+45
+00:01:58.480 --> 00:02:00.380
+Open Loss and Gradients to spot
+
+46
+00:02:00.430 --> 00:02:02.920
+vanishing or exploding gradients right away.
+
+47
+00:02:03.800 --> 00:02:04.950
+In the Training tab,
+
+48
+00:02:05.100 --> 00:02:07.800
+raise Inverted Dropout to silence random neurons
+
+49
+00:02:07.860 --> 00:02:10.400
+into red wireframe ghosts during training,
+
+50
+00:02:10.680 --> 00:02:12.080
+stopping memorization.
+
+51
+00:02:12.800 --> 00:02:14.880
+Survivors scale up automatically,
+
+52
+00:02:15.000 --> 00:02:18.220
+so switching to Eval Mode restores every neuron cleanly
+
+53
+00:02:18.350 --> 00:02:21.100
+while BatchNorm uses frozen running statistics.
+
+54
+00:02:22.000 --> 00:02:24.300
+Click any 3D sphere or curved synapse
+
+55
+00:02:24.350 --> 00:02:26.420
+to open the Equation Inspector,
+
+56
+00:02:26.620 --> 00:02:28.120
+read its live arithmetic,
+
+57
+00:02:28.260 --> 00:02:32.180
+and drag weights, biases, gamma, or beta by hand.
+
+58
+00:02:32.550 --> 00:02:34.100
+Ready to test your intuition?
+
+59
+00:02:34.650 --> 00:02:36.380
+Open Missions in the top right
+
+60
+00:02:36.480 --> 00:02:39.280
+and solve eight real deep learning challenges.

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Turning words into numbers</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend.woff2") format("woff2"); font-weight: 300 800; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #15181f; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Lexend", sans-serif; color: #f4f4f5; }
+      #board { position: absolute; inset: 0; background-color: #15181f; background-image: radial-gradient(circle, rgba(255,255,255,0.075) 1.6px, transparent 1.8px); background-size: 48px 48px; }
+      #art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #art text { font-family: "Lexend", sans-serif; }
+      .cap { position: absolute; z-index: 5; opacity: 0; font-size: 50px; line-height: 1.26; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 0 14px #15181f, 0 0 6px #15181f, 0 0 3px #15181f; }
+      
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="encoding" data-start="0" data-duration="63.7" data-width="1920" data-height="1080">
+      <div id="board" data-layout-ignore></div>
+      <svg id="art" viewBox="0 0 1920 1080" data-track-kind="graphics">
+        <g id="loan" ><rect x="308" y="304" width="1320" height="600" rx="14" fill="#0b0d11" stroke="none" stroke-width="0" opacity="0.5"/><rect x="300" y="290" width="1320" height="600" rx="14" fill="#eef1f4" stroke="none" stroke-width="0"/><rect id="loan-hl0" x="304" y="294" width="312" height="592" rx="10" fill="#cdebf3" stroke="none" stroke-width="0" opacity="0"/><rect id="loan-hl1" x="624" y="294" width="332" height="592" rx="10" fill="#cdebf3" stroke="none" stroke-width="0" opacity="0"/><rect id="loan-hl2" x="964" y="294" width="312" height="592" rx="10" fill="#cdebf3" stroke="none" stroke-width="0" opacity="0"/><rect id="loan-hl3" x="1284" y="294" width="332" height="592" rx="10" fill="#cfeeda" stroke="none" stroke-width="0" opacity="0"/><text x="336" y="366.8" fill="#56606f" font-size="38" font-weight="700" text-anchor="start">Income</text><text x="656" y="366.8" fill="#56606f" font-size="38" font-weight="700" text-anchor="start">Credit history</text><text x="996" y="366.8" fill="#56606f" font-size="38" font-weight="700" text-anchor="start">City</text><text x="1316" y="366.8" fill="#56606f" font-size="38" font-weight="700" text-anchor="start">Result</text><g id="loan-r0" ><rect x="326" y="410" width="1268" height="3" rx="0" fill="#c8ced7" stroke="none" stroke-width="0"/><text x="336" y="488" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">82,105</text><text x="656" y="488" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">5.9 years</text><text x="996" y="488" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">NYC</text><text x="1316" y="488" fill="#24834a" font-size="46" font-weight="600" text-anchor="start">approved</text></g><g id="loan-r1" ><rect x="326" y="530" width="1268" height="3" rx="0" fill="#c8ced7" stroke="none" stroke-width="0"/><text x="336" y="608" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">75,026</text><text x="656" y="608" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">4 years</text><text x="996" y="608" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">LA</text><text x="1316" y="608" fill="#c23b47" font-size="46" font-weight="600" text-anchor="start">declined</text></g><g id="loan-r2" ><rect x="326" y="650" width="1268" height="3" rx="0" fill="#c8ced7" stroke="none" stroke-width="0"/><text x="336" y="728" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">48,743</text><text x="656" y="728" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">10.7 years</text><text x="996" y="728" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">Chicago</text><text x="1316" y="728" fill="#24834a" font-size="46" font-weight="600" text-anchor="start">approved</text></g><g id="loan-r3" ><rect x="326" y="770" width="1268" height="3" rx="0" fill="#c8ced7" stroke="none" stroke-width="0"/><text x="336" y="848" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">30,869</text><text x="656" y="848" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">3 years</text><text x="996" y="848" fill="#2a2f3a" font-size="46" font-weight="600" text-anchor="start">Chicago</text><text x="1316" y="848" fill="#c23b47" font-size="46" font-weight="600" text-anchor="start">declined</text></g></g><g id="mul" ><rect x="330" y="480" width="480" height="190" rx="26" fill="#eef1f4" stroke="none" stroke-width="0"/><text x="570" y="602" fill="#2a2f3a" font-size="84" font-weight="700" text-anchor="middle">Chicago</text><text x="890" y="604" fill="#99a1b0" font-size="90" font-weight="500" text-anchor="middle">×</text><rect x="970" y="480" width="250" height="190" rx="26" fill="#1f242e" stroke="#58c4dd" stroke-width="6"/><text x="1095" y="604" fill="#f4f4f5" font-size="84" font-weight="700" text-anchor="middle">0.7</text><text x="1300" y="604" fill="#99a1b0" font-size="90" font-weight="500" text-anchor="middle">=</text><text id="q" x="1450" y="612" fill="#ee7d86" font-size="130" font-weight="800" text-anchor="middle">?</text></g><g id="cities" ><g id="ct0" ><rect x="260" y="378" width="360" height="124" rx="20" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="440" y="460" fill="#f4f4f5" font-size="58" font-weight="700" text-anchor="middle">NYC</text><path d="M650 440 H760 M736 418 L762 440 L736 462" fill="none" stroke="#99a1b0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g id="ct1" ><rect x="260" y="568" width="360" height="124" rx="20" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="440" y="650" fill="#f4f4f5" font-size="58" font-weight="700" text-anchor="middle">LA</text><path d="M650 630 H760 M736 608 L762 630 L736 652" fill="none" stroke="#99a1b0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g id="ct2" ><rect x="260" y="758" width="360" height="124" rx="20" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="440" y="840" fill="#f4f4f5" font-size="58" font-weight="700" text-anchor="middle">Chicago</text><path d="M650 820 H760 M736 798 L762 820 L736 842" fill="none" stroke="#99a1b0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="ord" ><g id="on0" ><rect x="802" y="378" width="156" height="124" rx="18" fill="#1f242e" stroke="#f0c674" stroke-width="5"/><text x="880" y="462" fill="#f4f4f5" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="on1" ><rect x="802" y="568" width="156" height="124" rx="18" fill="#1f242e" stroke="#f0c674" stroke-width="5"/><text x="880" y="652" fill="#f4f4f5" font-size="62" font-weight="700" text-anchor="middle">1</text></g><g id="on2" ><rect x="802" y="758" width="156" height="124" rx="18" fill="#1f242e" stroke="#f0c674" stroke-width="5"/><text x="880" y="842" fill="#f4f4f5" font-size="62" font-weight="700" text-anchor="middle">2</text></g><g id="lie" ><rect id="ob0" x="1040" y="406" width="10" height="68" rx="10" fill="#ee7d86" stroke="none" stroke-width="0" opacity="0.75"/><rect id="ob1" x="1040" y="596" width="300" height="68" rx="10" fill="#ee7d86" stroke="none" stroke-width="0" opacity="0.75"/><rect id="ob2" x="1040" y="786" width="590" height="68" rx="10" fill="#ee7d86" stroke="none" stroke-width="0" opacity="0.75"/></g></g><g id="hot" ><text x="900" y="355" fill="#58c4dd" font-size="40" font-weight="600" text-anchor="middle">NYC?</text><text x="1150" y="355" fill="#58c4dd" font-size="40" font-weight="600" text-anchor="middle">LA?</text><text x="1400" y="355" fill="#58c4dd" font-size="40" font-weight="600" text-anchor="middle">Chicago?</text><g id="h00" ><rect x="822" y="378" width="156" height="124" rx="18" fill="#245c3d" stroke="#7fd19b" stroke-width="5"/><text x="900" y="462" fill="#f4f4f5" font-size="62" font-weight="700" text-anchor="middle">1</text></g><g id="h01" ><rect x="1072" y="378" width="156" height="124" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="1150" y="462" fill="#99a1b0" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="h02" ><rect x="1322" y="378" width="156" height="124" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="1400" y="462" fill="#99a1b0" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="h10" ><rect x="822" y="568" width="156" height="124" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="900" y="652" fill="#99a1b0" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="h11" ><rect x="1072" y="568" width="156" height="124" rx="18" fill="#245c3d" stroke="#7fd19b" stroke-width="5"/><text x="1150" y="652" fill="#f4f4f5" font-size="62" font-weight="700" text-anchor="middle">1</text></g><g id="h12" ><rect x="1322" y="568" width="156" height="124" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="1400" y="652" fill="#99a1b0" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="h20" ><rect x="822" y="758" width="156" height="124" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="900" y="842" fill="#99a1b0" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="h21" ><rect x="1072" y="758" width="156" height="124" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="5"/><text x="1150" y="842" fill="#99a1b0" font-size="62" font-weight="700" text-anchor="middle">0</text></g><g id="h22" ><rect x="1322" y="758" width="156" height="124" rx="18" fill="#245c3d" stroke="#7fd19b" stroke-width="5"/><text x="1400" y="842" fill="#f4f4f5" font-size="62" font-weight="700" text-anchor="middle">1</text></g></g><g id="tar" ><g id="tg0" ><text x="990" y="462" fill="#f4f4f5" font-size="66" font-weight="700" text-anchor="end">67%</text><rect x="1040" y="406" width="560" height="68" rx="10" fill="#1f242e" stroke="#3a4150" stroke-width="4"/><rect id="tb0" x="1040" y="406" width="375.2" height="68" rx="10" fill="#7fd19b" stroke="none" stroke-width="0"/></g><g id="tg1" ><text x="990" y="652" fill="#f4f4f5" font-size="66" font-weight="700" text-anchor="end">45%</text><rect x="1040" y="596" width="560" height="68" rx="10" fill="#1f242e" stroke="#3a4150" stroke-width="4"/><rect id="tb1" x="1040" y="596" width="252" height="68" rx="10" fill="#7fd19b" stroke="none" stroke-width="0"/></g><g id="tg2" ><text x="990" y="842" fill="#f4f4f5" font-size="66" font-weight="700" text-anchor="end">58%</text><rect x="1040" y="786" width="560" height="68" rx="10" fill="#1f242e" stroke="#3a4150" stroke-width="4"/><rect id="tb2" x="1040" y="786" width="324.8" height="68" rx="10" fill="#7fd19b" stroke="none" stroke-width="0"/></g><text id="tr" x="1320" y="970" fill="#f0c674" font-size="44" font-weight="600" text-anchor="middle">from the training rows only</text></g><g id="s0" ><rect x="260" y="322" width="1400" height="156" rx="22" fill="#1f242e" stroke="#58c4dd" stroke-width="5"/><text x="320" y="420" fill="#58c4dd" font-size="58" font-weight="700" text-anchor="start">One-hot</text><text x="1600" y="418" fill="#f4f4f5" font-size="48" font-weight="500" text-anchor="end">NYC, LA, Chicago</text></g><g id="s1" ><rect x="260" y="532" width="1400" height="156" rx="22" fill="#1f242e" stroke="#f0c674" stroke-width="5"/><text x="320" y="630" fill="#f0c674" font-size="58" font-weight="700" text-anchor="start">Ordinal</text><text x="1600" y="628" fill="#f4f4f5" font-size="48" font-weight="500" text-anchor="end">small, medium, large</text></g><g id="s2" ><rect x="260" y="742" width="1400" height="156" rx="22" fill="#1f242e" stroke="#7fd19b" stroke-width="5"/><text x="320" y="840" fill="#7fd19b" font-size="58" font-weight="700" text-anchor="start">Target</text><text x="1600" y="838" fill="#f4f4f5" font-size="48" font-weight="500" text-anchor="end">hundreds of towns</text></g>
+      </svg>
+      <div id="captions" data-track-kind="captions" data-layout-allow-overlap>
+        <div id="cap-1" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-1-0">These</span> <span id="cap-1-1">are</span> <span id="cap-1-2">the</span> <span id="cap-1-3">same</span> <span id="cap-1-4">loan</span> <span id="cap-1-5">applicants.</span></div>
+        <div id="cap-2" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-2-0">This</span> <span id="cap-2-1">time,</span> <span id="cap-2-2">look</span> <span id="cap-2-3">at</span> <span id="cap-2-4">the</span> <span id="cap-2-5">city.</span></div>
+        <div id="cap-3" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-3-0">A</span> <span id="cap-3-1">network</span> <span id="cap-3-2">can</span> <span id="cap-3-3">only</span> <span id="cap-3-4">multiply</span> <span id="cap-3-5">and</span> <span id="cap-3-6">add.</span></div>
+        <div id="cap-4" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-4-0">And</span> <span id="cap-4-1">you</span> <span id="cap-4-2">cannot</span> <span id="cap-4-3">multiply</span> <span id="cap-4-4">the</span> <span id="cap-4-5">word</span> <span id="cap-4-6">Chicago.</span></div>
+        <div id="cap-5" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-5-0">Ordinal</span> <span id="cap-5-1">encoding</span> <span id="cap-5-2">just</span> <span id="cap-5-3">numbers</span> <span id="cap-5-4">the</span> <span id="cap-5-5">list.</span></div>
+        <div id="cap-6" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-6-0">It</span> <span id="cap-6-1">is</span> <span id="cap-6-2">short,</span> <span id="cap-6-3">but</span> <span id="cap-6-4">it</span> <span id="cap-6-5">tells</span> <span id="cap-6-6">a</span> <span id="cap-6-7">small</span> <span id="cap-6-8">lie:</span></div>
+        <div id="cap-7" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-7-0">that</span> <span id="cap-7-1">the</span> <span id="cap-7-2">cities</span> <span id="cap-7-3">have</span> <span id="cap-7-4">an</span> <span id="cap-7-5">order,</span> <span id="cap-7-6">and</span> <span id="cap-7-7">Chicago</span> <span id="cap-7-8">is</span> <span id="cap-7-9">the</span> <span id="cap-7-10">biggest.</span></div>
+        <div id="cap-8" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-8-0">One-hot</span> <span id="cap-8-1">encoding</span> <span id="cap-8-2">gives</span> <span id="cap-8-3">every</span> <span id="cap-8-4">city</span> <span id="cap-8-5">its</span> <span id="cap-8-6">own</span> <span id="cap-8-7">switch.</span></div>
+        <div id="cap-9" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-9-0">One</span> <span id="cap-9-1">is</span> <span id="cap-9-2">on,</span> <span id="cap-9-3">the</span> <span id="cap-9-4">others</span> <span id="cap-9-5">are</span> <span id="cap-9-6">off.</span></div>
+        <div id="cap-10" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-10-0">There</span> <span id="cap-10-1">is</span> <span id="cap-10-2">no</span> <span id="cap-10-3">false</span> <span id="cap-10-4">order,</span> <span id="cap-10-5">but</span> <span id="cap-10-6">every</span> <span id="cap-10-7">city</span> <span id="cap-10-8">costs</span> <span id="cap-10-9">one</span> <span id="cap-10-10">more</span> <span id="cap-10-11">input.</span></div>
+        <div id="cap-11" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-11-0">Target</span> <span id="cap-11-1">encoding</span> <span id="cap-11-2">swaps</span> <span id="cap-11-3">the</span> <span id="cap-11-4">city</span> <span id="cap-11-5">for</span> <span id="cap-11-6">its</span> <span id="cap-11-7">approval</span> <span id="cap-11-8">rate.</span></div>
+        <div id="cap-12" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-12-0">One</span> <span id="cap-12-1">number,</span> <span id="cap-12-2">and</span> <span id="cap-12-3">it</span> <span id="cap-12-4">means</span> <span id="cap-12-5">something.</span></div>
+        <div id="cap-13" class="cap" style="left:210px;width:1500px;bottom:820px;text-align:center"><span id="cap-13-0">But</span> <span id="cap-13-1">work</span> <span id="cap-13-2">it</span> <span id="cap-13-3">out</span> <span id="cap-13-4">from</span> <span id="cap-13-5">the</span> <span id="cap-13-6">training</span> <span id="cap-13-7">rows</span> <span id="cap-13-8">only,</span> <span id="cap-13-9">or</span> <span id="cap-13-10">the</span> <span id="cap-13-11">answers</span> <span id="cap-13-12">leak</span> <span id="cap-13-13">in.</span></div>
+        <div id="cap-14" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-14-0">Only</span> <span id="cap-14-1">a</span> <span id="cap-14-2">few</span> <span id="cap-14-3">categories?</span> <span id="cap-14-4">Use</span> <span id="cap-14-5">one-hot.</span></div>
+        <div id="cap-15" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-15-0">A</span> <span id="cap-15-1">real</span> <span id="cap-15-2">order,</span> <span id="cap-15-3">like</span> <span id="cap-15-4">small,</span> <span id="cap-15-5">medium,</span> <span id="cap-15-6">large?</span> <span id="cap-15-7">Use</span> <span id="cap-15-8">ordinal.</span></div>
+        <div id="cap-16" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-16-0">Hundreds</span> <span id="cap-16-1">of</span> <span id="cap-16-2">categories?</span> <span id="cap-16-3">Consider</span> <span id="cap-16-4">target.</span></div>
+        <div id="cap-17" class="cap" style="left:210px;width:1500px;bottom:850px;text-align:center"><span id="cap-17-0">Next,</span> <span id="cap-17-1">you</span> <span id="cap-17-2">will</span> <span id="cap-17-3">feed</span> <span id="cap-17-4">the</span> <span id="cap-17-5">network</span> <span id="cap-17-6">all</span> <span id="cap-17-7">three.</span></div>
+      </div>
+      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="63.7" data-volume="1" data-track-index="2"></audio>
+      <audio id="sfx-1-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="0.184" data-duration="0.57" data-volume="0.15" data-track-index="3"></audio>
+      <audio id="sfx-2-pop" class="clip" src="assets/sfx/pop.mp3" data-start="3.945" data-duration="0.72" data-volume="0.25" data-track-index="4"></audio>
+      <audio id="sfx-3-error" class="clip" src="assets/sfx/error.mp3" data-start="9.522" data-duration="1.62" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="sfx-4-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.261" data-duration="0.37" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx-5-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.561" data-duration="0.37" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="sfx-6-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.861" data-duration="0.37" data-volume="0.5" data-track-index="5"></audio>
+      <audio id="sfx-7-error" class="clip" src="assets/sfx/error.mp3" data-start="20.783" data-duration="1.62" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx-8-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="22.545" data-duration="0.57" data-volume="0.15" data-track-index="4"></audio>
+      <audio id="sfx-9-click" class="clip" src="assets/sfx/click.mp3" data-start="26.232" data-duration="0.37" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx-10-click" class="clip" src="assets/sfx/click.mp3" data-start="26.582" data-duration="0.37" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="sfx-11-click" class="clip" src="assets/sfx/click.mp3" data-start="26.932" data-duration="0.37" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="sfx-12-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="36.434" data-duration="0.57" data-volume="0.17" data-track-index="5"></audio>
+      <audio id="sfx-13-pop" class="clip" src="assets/sfx/pop.mp3" data-start="42.085" data-duration="0.72" data-volume="0.25" data-track-index="3"></audio>
+      <audio id="sfx-14-error" class="clip" src="assets/sfx/error.mp3" data-start="44.413" data-duration="1.62" data-volume="0.4" data-track-index="4"></audio>
+      <audio id="sfx-15-pop" class="clip" src="assets/sfx/pop.mp3" data-start="46.646" data-duration="0.72" data-volume="0.2" data-track-index="5"></audio>
+      <audio id="sfx-16-pop" class="clip" src="assets/sfx/pop.mp3" data-start="49.646" data-duration="0.72" data-volume="0.2" data-track-index="3"></audio>
+      <audio id="sfx-17-pop" class="clip" src="assets/sfx/pop.mp3" data-start="55.066" data-duration="0.72" data-volume="0.2" data-track-index="4"></audio>
+      <audio id="sfx-18-chime" class="clip" src="assets/sfx/chime.mp3" data-start="61.481" data-duration="2.22" data-volume="0.25" data-track-index="5"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#mul, #cities, #ord, #hot, #tar, #s0, #s1, #s2, #lie, #tr", {"opacity":0,"duration":0.01,"ease":"power2.in"}, 0);
+      tl.fromTo("#loan", {"opacity":0,"y":40}, {"opacity":1,"y":0,"duration":0.5,"ease":"power3.out"}, 0.1);
+      tl.to("#loan-hl2", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 4.03);
+      tl.to("#loan", {"opacity":0,"duration":0.25,"ease":"power2.in"}, 4.69);
+      tl.to("#mul", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 4.97);
+      tl.to("#q", {scale:1.35, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 10.1).to("#q", {scale:1, duration:0.34, ease:"power3.out"}, 10.26);
+      tl.to("#mul", {"opacity":0,"duration":0.25,"ease":"power2.in"}, 11.37);
+      tl.to("#cities", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 11.65);
+      tl.to("#ord", {"opacity":1,"duration":0.1,"ease":"power2.inOut"}, 11.65);
+      tl.fromTo("#on0", {"opacity":0,"scale":0.55,"transformOrigin":"50% 50%"}, {"opacity":1,"scale":1,"duration":0.42,"ease":"back.out(1.5)"}, 13.3);
+      tl.fromTo("#on1", {"opacity":0,"scale":0.55,"transformOrigin":"50% 50%"}, {"opacity":1,"scale":1,"duration":0.42,"ease":"back.out(1.5)"}, 13.6);
+      tl.fromTo("#on2", {"opacity":0,"scale":0.55,"transformOrigin":"50% 50%"}, {"opacity":1,"scale":1,"duration":0.42,"ease":"back.out(1.5)"}, 13.9);
+      tl.to("#lie", {"opacity":1,"duration":0.1,"ease":"power2.inOut"}, 19.32);
+      tl.fromTo("#ob0", {"scaleX":0,"transformOrigin":"0% 50%"}, {"scaleX":1,"duration":0.5,"ease":"power3.out"}, 19.42);
+      tl.fromTo("#ob1", {"scaleX":0,"transformOrigin":"0% 50%"}, {"scaleX":1,"duration":0.5,"ease":"power3.out"}, 19.62);
+      tl.fromTo("#ob2", {"scaleX":0,"transformOrigin":"0% 50%"}, {"scaleX":1,"duration":0.5,"ease":"power3.out"}, 19.82);
+      tl.to("#ord", {"opacity":0,"duration":0.25,"ease":"power2.in"}, 22.18);
+      tl.to("#hot", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 22.46);
+      tl.to("#h00", {scale:1.16, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 26.27).to("#h00", {scale:1, duration:0.34, ease:"power3.out"}, 26.43);
+      tl.to("#h11", {scale:1.16, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 26.62).to("#h11", {scale:1, duration:0.34, ease:"power3.out"}, 26.78);
+      tl.to("#h22", {scale:1.16, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 26.97).to("#h22", {scale:1, duration:0.34, ease:"power3.out"}, 27.13);
+      tl.to("#h00, #h10, #h20", {scale:1.06, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 31.29).to("#h00, #h10, #h20", {scale:1, duration:0.34, ease:"power3.out"}, 31.45);
+      tl.to("#h01, #h11, #h21", {scale:1.06, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 31.47).to("#h01, #h11, #h21", {scale:1, duration:0.34, ease:"power3.out"}, 31.63);
+      tl.to("#h02, #h12, #h22", {scale:1.06, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 31.65).to("#h02, #h12, #h22", {scale:1, duration:0.34, ease:"power3.out"}, 31.81);
+      tl.to("#hot", {"opacity":0,"duration":0.25,"ease":"power2.in"}, 33.32);
+      tl.to("#tar", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 33.6);
+      tl.fromTo("#tb0", {"scaleX":0,"transformOrigin":"0% 50%"}, {"scaleX":1,"duration":0.6,"ease":"power3.out"}, 36.25);
+      tl.fromTo("#tb1", {"scaleX":0,"transformOrigin":"0% 50%"}, {"scaleX":1,"duration":0.6,"ease":"power3.out"}, 36.45);
+      tl.fromTo("#tb2", {"scaleX":0,"transformOrigin":"0% 50%"}, {"scaleX":1,"duration":0.6,"ease":"power3.out"}, 36.65);
+      tl.to("#tr", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 42.17);
+      tl.to("#tr", {scale:1.1, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 42.17).to("#tr", {scale:1, duration:0.34, ease:"power3.out"}, 42.33);
+      tl.to("#cities, #tar", {"opacity":0,"duration":0.25,"ease":"power2.in"}, 46.16);
+      tl.to("#s0", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 46.68);
+      tl.to("#s1", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 49.68);
+      tl.to("#s2", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 55.1);
+      tl.to("#s0", {scale:1.03, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 61.86).to("#s0", {scale:1, duration:0.34, ease:"power3.out"}, 62.02);
+      tl.to("#s1", {scale:1.03, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 62).to("#s1", {scale:1, duration:0.34, ease:"power3.out"}, 62.16);
+      tl.to("#s2", {scale:1.03, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 62.14).to("#s2", {scale:1, duration:0.34, ease:"power3.out"}, 62.3);
+      // subtitles: each word lights up as it is spoken
+      tl.set("#cap-1", {opacity:1}, 0.15).set("#cap-1", {opacity:0}, 2.29);
+      tl.fromTo("#cap-1-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.22);
+      tl.fromTo("#cap-1-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.36);
+      tl.fromTo("#cap-1-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.52);
+      tl.fromTo("#cap-1-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.62);
+      tl.fromTo("#cap-1-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.96);
+      tl.fromTo("#cap-1-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 1.28);
+      tl.set("#cap-2", {opacity:1}, 2.29).set("#cap-2", {opacity:0}, 4.92);
+      tl.fromTo("#cap-2-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 2.36);
+      tl.fromTo("#cap-2-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 2.84);
+      tl.fromTo("#cap-2-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 3.32);
+      tl.fromTo("#cap-2-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 3.74);
+      tl.fromTo("#cap-2-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 3.9);
+      tl.fromTo("#cap-2-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 4);
+      tl.set("#cap-3", {opacity:1}, 4.92).set("#cap-3", {opacity:0}, 7.82);
+      tl.fromTo("#cap-3-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 4.99);
+      tl.fromTo("#cap-3-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 5.09);
+      tl.fromTo("#cap-3-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 5.37);
+      tl.fromTo("#cap-3-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 6.13);
+      tl.fromTo("#cap-3-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 6.43);
+      tl.fromTo("#cap-3-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 6.85);
+      tl.fromTo("#cap-3-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 7.41);
+      tl.set("#cap-4", {opacity:1}, 7.82).set("#cap-4", {opacity:0}, 11.54);
+      tl.fromTo("#cap-4-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 7.89);
+      tl.fromTo("#cap-4-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 8.55);
+      tl.fromTo("#cap-4-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 8.65);
+      tl.fromTo("#cap-4-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 8.91);
+      tl.fromTo("#cap-4-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 9.41);
+      tl.fromTo("#cap-4-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 9.85);
+      tl.fromTo("#cap-4-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 10.07);
+      tl.set("#cap-5", {opacity:1}, 11.6).set("#cap-5", {opacity:0}, 14.68);
+      tl.fromTo("#cap-5-0", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 11.67);
+      tl.fromTo("#cap-5-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 12.13);
+      tl.fromTo("#cap-5-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 12.71);
+      tl.fromTo("#cap-5-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 13.27);
+      tl.fromTo("#cap-5-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 13.91);
+      tl.fromTo("#cap-5-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 14.25);
+      tl.set("#cap-6", {opacity:1}, 14.68).set("#cap-6", {opacity:0}, 17.82);
+      tl.fromTo("#cap-6-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 14.75);
+      tl.fromTo("#cap-6-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 15.17);
+      tl.fromTo("#cap-6-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 15.33);
+      tl.fromTo("#cap-6-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 15.77);
+      tl.fromTo("#cap-6-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 16.31);
+      tl.fromTo("#cap-6-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 16.41);
+      tl.fromTo("#cap-6-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 16.71);
+      tl.fromTo("#cap-6-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 16.99);
+      tl.fromTo("#cap-6-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 17.29);
+      tl.set("#cap-7", {opacity:1}, 17.82).set("#cap-7", {opacity:0}, 22.41);
+      tl.fromTo("#cap-7-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 17.89);
+      tl.fromTo("#cap-7-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 18.49);
+      tl.fromTo("#cap-7-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 18.61);
+      tl.fromTo("#cap-7-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 18.99);
+      tl.fromTo("#cap-7-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 19.25);
+      tl.fromTo("#cap-7-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 19.39);
+      tl.fromTo("#cap-7-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 19.81);
+      tl.fromTo("#cap-7-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 20.41);
+      tl.fromTo("#cap-7-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 20.69);
+      tl.fromTo("#cap-7-9", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 21.21);
+      tl.fromTo("#cap-7-10", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 21.33);
+      tl.set("#cap-8", {opacity:1}, 22.41).set("#cap-8", {opacity:0}, 26.17);
+      tl.fromTo("#cap-8-0", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 22.48);
+      tl.fromTo("#cap-8-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 22.96);
+      tl.fromTo("#cap-8-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 23.28);
+      tl.fromTo("#cap-8-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 23.94);
+      tl.fromTo("#cap-8-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 24.32);
+      tl.fromTo("#cap-8-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 24.7);
+      tl.fromTo("#cap-8-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 25.02);
+      tl.fromTo("#cap-8-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 25.22);
+      tl.set("#cap-9", {opacity:1}, 26.17).set("#cap-9", {opacity:0}, 28.75);
+      tl.fromTo("#cap-9-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 26.24);
+      tl.fromTo("#cap-9-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 26.56);
+      tl.fromTo("#cap-9-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 26.78);
+      tl.fromTo("#cap-9-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 27.24);
+      tl.fromTo("#cap-9-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 27.48);
+      tl.fromTo("#cap-9-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 27.84);
+      tl.fromTo("#cap-9-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 28.1);
+      tl.set("#cap-10", {opacity:1}, 28.75).set("#cap-10", {opacity:0}, 33.55);
+      tl.fromTo("#cap-10-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 28.82);
+      tl.fromTo("#cap-10-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 29.14);
+      tl.fromTo("#cap-10-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 29.26);
+      tl.fromTo("#cap-10-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 29.44);
+      tl.fromTo("#cap-10-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 29.76);
+      tl.fromTo("#cap-10-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 30.28);
+      tl.fromTo("#cap-10-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 30.58);
+      tl.fromTo("#cap-10-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 30.86);
+      tl.fromTo("#cap-10-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 31.26);
+      tl.fromTo("#cap-10-9", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 31.64);
+      tl.fromTo("#cap-10-10", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 32.24);
+      tl.fromTo("#cap-10-11", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 32.52);
+      tl.set("#cap-11", {opacity:1}, 33.55).set("#cap-11", {opacity:0}, 37.42);
+      tl.fromTo("#cap-11-0", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 33.62);
+      tl.fromTo("#cap-11-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 33.88);
+      tl.fromTo("#cap-11-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 34.22);
+      tl.fromTo("#cap-11-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.16);
+      tl.fromTo("#cap-11-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.44);
+      tl.fromTo("#cap-11-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.72);
+      tl.fromTo("#cap-11-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 36.02);
+      tl.fromTo("#cap-11-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 36.22);
+      tl.fromTo("#cap-11-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 36.56);
+      tl.set("#cap-12", {opacity:1}, 37.42).set("#cap-12", {opacity:0}, 40.17);
+      tl.fromTo("#cap-12-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 37.49);
+      tl.fromTo("#cap-12-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 37.8);
+      tl.fromTo("#cap-12-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 38.38);
+      tl.fromTo("#cap-12-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 38.92);
+      tl.fromTo("#cap-12-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 39);
+      tl.fromTo("#cap-12-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 39.28);
+      tl.set("#cap-13", {opacity:1}, 40.17).set("#cap-13", {opacity:0}, 46.39);
+      tl.fromTo("#cap-13-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 40.24);
+      tl.fromTo("#cap-13-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 40.86);
+      tl.fromTo("#cap-13-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 41.42);
+      tl.fromTo("#cap-13-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 41.58);
+      tl.fromTo("#cap-13-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 41.78);
+      tl.fromTo("#cap-13-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 42);
+      tl.fromTo("#cap-13-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 42.14);
+      tl.fromTo("#cap-13-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 42.46);
+      tl.fromTo("#cap-13-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 42.76);
+      tl.fromTo("#cap-13-9", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 43.3);
+      tl.fromTo("#cap-13-10", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 44);
+      tl.fromTo("#cap-13-11", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 44.58);
+      tl.fromTo("#cap-13-12", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 44.96);
+      tl.fromTo("#cap-13-13", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 45.36);
+      tl.set("#cap-14", {opacity:1}, 46.39).set("#cap-14", {opacity:0}, 49.15);
+      tl.fromTo("#cap-14-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 46.46);
+      tl.fromTo("#cap-14-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 46.68);
+      tl.fromTo("#cap-14-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 46.8);
+      tl.fromTo("#cap-14-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 47);
+      tl.fromTo("#cap-14-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 47.74);
+      tl.fromTo("#cap-14-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 48.44);
+      tl.set("#cap-15", {opacity:1}, 49.15).set("#cap-15", {opacity:0}, 55.15);
+      tl.fromTo("#cap-15-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 49.22);
+      tl.fromTo("#cap-15-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 49.8);
+      tl.fromTo("#cap-15-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 50.04);
+      tl.fromTo("#cap-15-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 50.58);
+      tl.fromTo("#cap-15-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 51.02);
+      tl.fromTo("#cap-15-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 51.64);
+      tl.fromTo("#cap-15-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 52.54);
+      tl.fromTo("#cap-15-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 53.74);
+      tl.fromTo("#cap-15-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 54.44);
+      tl.set("#cap-16", {opacity:1}, 55.15).set("#cap-16", {opacity:0}, 59.62);
+      tl.fromTo("#cap-16-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 55.22);
+      tl.fromTo("#cap-16-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 55.92);
+      tl.fromTo("#cap-16-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 56.18);
+      tl.fromTo("#cap-16-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 57.4);
+      tl.fromTo("#cap-16-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 58.1);
+      tl.set("#cap-17", {opacity:1}, 59.62).set("#cap-17", {opacity:0}, 63.14);
+      tl.fromTo("#cap-17-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 59.69);
+      tl.fromTo("#cap-17-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 60.07);
+      tl.fromTo("#cap-17-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 60.57);
+      tl.fromTo("#cap-17-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 60.73);
+      tl.fromTo("#cap-17-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 60.97);
+      tl.fromTo("#cap-17-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 61.11);
+      tl.fromTo("#cap-17-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 61.41);
+      tl.fromTo("#cap-17-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 61.83);
+      tl.set({}, {}, 63.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["encoding"] = tl;
+    </script>
+  </body>
+</html>

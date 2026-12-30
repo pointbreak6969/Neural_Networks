@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s8-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s8-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: #f0c674;
+    }
+    .s8-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+    .s8-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #f0c674;
+      border: 1px solid rgba(240, 198, 116, 0.4);
+      background: rgba(240, 198, 116, 0.08);
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .s8-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .s8-card {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .s8-slider-row {
+      margin-top: 16px;
+    }
+    .s8-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      position: relative;
+      margin-top: 10px;
+    }
+    .s8-thumb {
+      position: absolute;
+      top: -6px;
+      left: 38%;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #f0c674;
+      border: 2px solid #09090b;
+    }
+    .s8-missions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .s8-m {
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .s8-m-num {
+      font-family: "JetBrains Mono", monospace;
+      color: #f0c674;
+      font-size: 12px;
+    }
+    .s8-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #f4f4f5;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step8" data-width="1280" data-height="720">
+    <div id="s8-header" class="s8-top">
+      <div>
+        <div class="s8-kicker">LESSON 09 · HANDS-ON MASTERY</div>
+        <h1 class="s8-title">Inspect Any Equation &amp; Conquer 8 Missions</h1>
+      </div>
+      <div class="s8-pill">MISSIONS · 1,450 XP</div>
+    </div>
+
+    <div class="s8-main">
+      <!-- Live Inspector Demo -->
+      <div id="s8-insp" class="s8-card">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#58c4dd;font-weight:700;">LIVE EQUATION INSPECTOR</div>
+        <div style="margin-top:12px;background:#09090b;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:15px;color:#f4f4f5;">
+          z = (1.14)(0.68) + (−1.11)(−1.06) = 1.947<br />
+          <span style="color:#58c4dd;">z̃ = (1.00)(1.90) + 0.00 = 1.898</span><br />
+          <span style="color:#73c991;">a = ReLU(1.898) = 1.8977</span>
+        </div>
+        <div class="s8-slider-row">
+          <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:14px;">
+            <span style="color:#a1a1aa;">Manual Weight / γ / β Override</span>
+            <span style="color:#f0c674;">Live Drag</span>
+          </div>
+          <div class="s8-track">
+            <div id="s8-knob" class="s8-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Campaign Missions -->
+      <div id="s8-camp" class="s8-card">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#f0c674;font-weight:700;">8 INTERACTIVE MISSIONS</div>
+        <div class="s8-missions">
+          <div id="s8-m1" class="s8-m"><div class="s8-m-num">01 · BEGINNER</div>Break the Linear Wall</div>
+          <div id="s8-m2" class="s8-m"><div class="s8-m-num">02 · BEGINNER</div>Escape Symmetry Trap</div>
+          <div id="s8-m3" class="s8-m"><div class="s8-m-num">03 · INTERMEDIATE</div>Vanishing Gradient</div>
+          <div id="s8-m4" class="s8-m"><div class="s8-m-num">04 · INTERMEDIATE</div>Billionaire Outlier</div>
+          <div id="s8-m5" class="s8-m"><div class="s8-m-num">05 · INTERMEDIATE</div>BatchNorm Power</div>
+          <div id="s8-m6" class="s8-m"><div class="s8-m-num">06 · ADVANCED</div>Dropout vs Overfit</div>
+          <div id="s8-m7" class="s8-m"><div class="s8-m-num">07 · ADVANCED</div>Prune with L1 Lasso</div>
+          <div id="s8-m8" class="s8-m" style="border-color:rgba(240,198,116,0.45);"><div class="s8-m-num">08 · BOSS LEVEL</div>Spiral Galaxy</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s8-foot" class="s8-foot">
+      <div>You are ready — modify anything and watch the math come alive in real time.</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:#73c991;">Click Missions to begin →</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s8-insp", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }, 1.2);
+    tl.fromTo("#s8-knob", { x: 0 }, { x: 165, duration: 2.2, ease: "power2.inOut" }, 5.6);
+    tl.fromTo("#s8-camp", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }, 9.2);
+    tl.fromTo(["#s8-m1","#s8-m2","#s8-m3","#s8-m4","#s8-m5","#s8-m6","#s8-m7","#s8-m8"], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.18, ease: "power2.out" }, 10.6);
+    tl.fromTo("#s8-foot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 13.0);
+    window.__timelines["step8"] = tl;
+  </script>
+</template>

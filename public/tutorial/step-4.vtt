@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.280
+Each neuron computes a weighted sum plus a bias,
+
+2
+00:00:03.520 --> 00:00:06.980
+then applies an activation like ReLU or Tanh.
+
+3
+00:00:07.480 --> 00:00:08.840
+Without non-linearity,
+
+4
+00:00:08.900 --> 00:00:11.600
+stacking layers collapses into one straight line.
+
+5
+00:00:11.950 --> 00:00:13.750
+Dark slate spheres show clipped dead ReLU
+
+6
+00:00:13.800 --> 00:00:16.050
+neurons outputting zero.

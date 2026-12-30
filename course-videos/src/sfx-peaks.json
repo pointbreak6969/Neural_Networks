@@ -1,0 +1,57 @@
+{
+ "chime": {
+  "peak": 0.416,
+  "dur": 2.5,
+  "max": 0.3
+ },
+ "click-soft": {
+  "peak": 0.072,
+  "dur": 0.37,
+  "max": 0.45
+ },
+ "click": {
+  "peak": 0.072,
+  "dur": 0.37,
+  "max": 0.45
+ },
+ "error": {
+  "peak": 0.61,
+  "dur": 1.62,
+  "max": 0.09
+ },
+ "key-press": {
+  "peak": 0.075,
+  "dur": 0.4,
+  "max": 0.33
+ },
+ "ping": {
+  "peak": 0.323,
+  "dur": 1.32,
+  "max": 0.42
+ },
+ "pop": {
+  "peak": 0.118,
+  "dur": 0.72,
+  "max": 0.69
+ },
+ "riser": {
+  "peak": 2.767,
+  "dur": 10.03,
+  "max": 0.98
+ },
+ "sparkle": {
+  "peak": 0.025,
+  "dur": 1.8,
+  "max": 0.91
+ },
+ "whoosh-short": {
+  "peak": 0.149,
+  "dur": 0.57,
+  "max": 0.77
+ },
+ "whoosh": {
+  "peak": 0.149,
+  "dur": 0.57,
+  "max": 0.77
+ }
+}

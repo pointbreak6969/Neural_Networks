@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s1-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f0c674;
+    }
+    .s1-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+      color: #f4f4f5;
+    }
+    .s1-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101013;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .s1-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .s1-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #d4d4d8;
+    }
+    .s1-eq {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      white-space: nowrap;
+      color: #58c4dd;
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step1" data-width="1280" data-height="720">
+    <div id="s1-header" class="s1-top">
+      <div>
+        <div class="s1-kicker">LESSON 01 · NEURAL LAB 3D</div>
+        <h1 class="s1-title">How an Artificial Neural Network Flows</h1>
+      </div>
+      <div class="s1-pill">STAGE · 3D VIEWPORT</div>
+    </div>
+
+    <div class="s1-stage">
+      <svg width="1040" height="400" viewBox="0 0 1040 400" fill="none">
+        <!-- Layer labels -->
+        <text id="s1-lbl-in" x="150" y="34" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="16" font-weight="600">INPUT (x)</text>
+        <text id="s1-lbl-h1" x="520" y="34" text-anchor="middle" fill="#58c4dd" font-family="JetBrains Mono" font-size="16" font-weight="600">HIDDEN LAYER (h)</text>
+        <text id="s1-lbl-out" x="880" y="34" text-anchor="middle" fill="#73c991" font-family="JetBrains Mono" font-size="16" font-weight="600">OUTPUT (ŷ)</text>
+
+        <!-- Positive (Blue) and Negative (Coral) curved Bezier synapses -->
+        <g id="s1-edges-pos" stroke="#58c4dd" stroke-width="3.2" stroke-linecap="round">
+          <path d="M 150 135 C 310 135, 360 105, 520 105" />
+          <path d="M 150 135 C 310 135, 360 210, 520 210" />
+          <path d="M 150 285 C 310 285, 360 210, 520 210" />
+          <path d="M 520 105 C 680 105, 720 205, 880 205" />
+          <path d="M 520 210 C 680 210, 720 205, 880 205" />
+        </g>
+        <g id="s1-edges-neg" stroke="#e06c75" stroke-width="3.2" stroke-linecap="round">
+          <path d="M 150 285 C 310 285, 360 105, 520 105" />
+          <path d="M 150 135 C 310 135, 360 315, 520 315" />
+          <path d="M 150 285 C 310 285, 360 315, 520 315" />
+          <path d="M 520 315 C 680 315, 720 205, 880 205" />
+        </g>
+
+        <!-- Traveling signal light pulses -->
+        <circle id="s1-pulse-1" cx="150" cy="135" r="8" fill="#58c4dd" />
+        <circle id="s1-pulse-2" cx="150" cy="285" r="8" fill="#f0c674" />
+        <circle id="s1-pulse-3" cx="520" cy="105" r="9" fill="#f0c674" />
+
+        <!-- Input Neurons -->
+        <g id="s1-node-x1">
+          <circle cx="150" cy="135" r="34" fill="#101820" stroke="#58c4dd" stroke-width="3" />
+          <text x="150" y="131" text-anchor="middle" fill="#f4f4f5" font-size="18" font-weight="700">x₁</text>
+          <text x="150" y="152" text-anchor="middle" fill="#58c4dd" font-family="JetBrains Mono" font-size="14">1.14</text>
+        </g>
+        <g id="s1-node-x2">
+          <circle cx="150" cy="285" r="34" fill="#181222" stroke="#b497e7" stroke-width="3" />
+          <text x="150" y="281" text-anchor="middle" fill="#f4f4f5" font-size="18" font-weight="700">x₂</text>
+          <text x="150" y="302" text-anchor="middle" fill="#b497e7" font-family="JetBrains Mono" font-size="14">-1.11</text>
+        </g>
+
+        <!-- Hidden Neurons -->
+        <g id="s1-node-h1">
+          <circle cx="520" cy="105" r="38" fill="#231c10" stroke="#f0c674" stroke-width="3.5" />
+          <circle cx="520" cy="105" r="18" fill="#f0c674" opacity="0.28" />
+          <text x="520" y="101" text-anchor="middle" fill="#f4f4f5" font-size="17" font-weight="700">h₁</text>
+          <text x="520" y="122" text-anchor="middle" fill="#f0c674" font-family="JetBrains Mono" font-size="14">1.90</text>
+        </g>
+        <g id="s1-node-h2">
+          <circle cx="520" cy="210" r="36" fill="#121d24" stroke="#58c4dd" stroke-width="3" />
+          <text x="520" y="206" text-anchor="middle" fill="#f4f4f5" font-size="17" font-weight="700">h₂</text>
+          <text x="520" y="227" text-anchor="middle" fill="#58c4dd" font-family="JetBrains Mono" font-size="14">0.84</text>
+        </g>
+        <g id="s1-node-h3">
+          <circle cx="520" cy="315" r="34" fill="#141418" stroke="#52525b" stroke-width="2.5" />
+          <text x="520" y="311" text-anchor="middle" fill="#a1a1aa" font-size="17" font-weight="600">h₃</text>
+          <text x="520" y="332" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="14">0.00</text>
+        </g>
+
+        <!-- Output Neuron -->
+        <g id="s1-node-out">
+          <circle cx="880" cy="205" r="46" fill="#112219" stroke="#73c991" stroke-width="4" />
+          <text x="880" y="199" text-anchor="middle" fill="#f4f4f5" font-size="20" font-weight="700">ŷ = 0.88</text>
+          <text x="880" y="224" text-anchor="middle" fill="#73c991" font-family="JetBrains Mono" font-size="14">Class 1</text>
+        </g>
+
+        <!-- Callout labels timed to narration -->
+        <g id="s1-call-pos">
+          <rect x="260" y="54" width="166" height="32" rx="6" fill="#101013" stroke="#58c4dd" stroke-width="1.4" />
+          <text x="343" y="75" text-anchor="middle" fill="#58c4dd" font-family="JetBrains Mono" font-size="14" font-weight="600">Blue: w &gt; 0</text>
+        </g>
+        <g id="s1-call-neg">
+          <rect x="260" y="346" width="174" height="32" rx="6" fill="#101013" stroke="#e06c75" stroke-width="1.4" />
+          <text x="347" y="367" text-anchor="middle" fill="#e06c75" font-family="JetBrains Mono" font-size="14" font-weight="600">Coral: w &lt; 0</text>
+        </g>
+        <g id="s1-call-gold">
+          <rect x="588" y="64" width="212" height="32" rx="6" fill="#101013" stroke="#f0c674" stroke-width="1.4" />
+          <text x="694" y="85" text-anchor="middle" fill="#f0c674" font-family="JetBrains Mono" font-size="14" font-weight="600">Bright Gold = High a</text>
+        </g>
+      </svg>
+    </div>
+
+    <div id="s1-foot" class="s1-footer">
+      <div>Drag the 3D canvas to orbit · Click any orb or curved strand to inspect live math</div>
+      <div class="s1-eq">ŷ = σ( W⁽²⁾ · φ( W⁽¹⁾x + b⁽¹⁾ ) + b⁽²⁾ )</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo(["#s1-lbl-in", "#s1-node-x1", "#s1-node-x2"], { opacity: 0, scale: 0.85, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.4)" }, 1.6);
+    tl.fromTo(["#s1-lbl-h1", "#s1-node-h1", "#s1-node-h2", "#s1-node-h3"], { opacity: 0, scale: 0.85, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.14, ease: "back.out(1.4)" }, 4.2);
+    tl.fromTo(["#s1-lbl-out", "#s1-node-out"], { opacity: 0, scale: 0.85, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 6.4);
+    tl.fromTo("#s1-edges-pos", { opacity: 0 }, { opacity: 0.9, duration: 0.7, ease: "power2.out" }, 8.6);
+    tl.fromTo("#s1-call-pos", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 8.8);
+    tl.fromTo("#s1-edges-neg", { opacity: 0 }, { opacity: 0.85, duration: 0.7, ease: "power2.out" }, 10.6);
+    tl.fromTo("#s1-call-neg", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 10.8);
+    tl.fromTo("#s1-call-gold", { opacity: 0, scale: 0.9, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 12.8);
+    tl.fromTo("#s1-pulse-1", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 370, y: -30, duration: 1.3, ease: "power2.inOut" }, 10.3);
+    tl.to("#s1-pulse-1", { opacity: 0, duration: 0.2 }, 11.6);
+    tl.fromTo("#s1-pulse-2", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 370, y: -75, duration: 1.3, ease: "power2.inOut" }, 10.6);
+    tl.to("#s1-pulse-2", { opacity: 0, duration: 0.2 }, 11.9);
+    tl.fromTo("#s1-pulse-3", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 360, y: 100, duration: 1.2, ease: "power2.inOut" }, 12.0);
+    tl.to("#s1-pulse-3", { opacity: 0, duration: 0.25 }, 13.2);
+    tl.fromTo("#s1-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 13.8);
+    window.__timelines["step1"] = tl;
+  </script>
+</template>

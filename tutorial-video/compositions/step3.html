@@ -1,0 +1,160 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s3-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: #f0c674;
+    }
+    .s3-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+    .s3-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101013;
+      padding: 8px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .s3-compare {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .s3-panel {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .s3-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .s3-label {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .s3-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .s3-formula {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #d4d4d8;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .s3-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #d4d4d8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step3" data-width="1280" data-height="720">
+    <div id="s3-header" class="s3-top">
+      <div>
+        <div class="s3-kicker">LESSON 04 · DATA PREPROCESSING</div>
+        <h1 class="s3-title">Why Scaling &amp; Robust IQR Matter</h1>
+      </div>
+      <div class="s3-pill">LEFT RAIL · DATA TAB</div>
+    </div>
+
+    <div class="s3-compare">
+      <!-- Left: Unscaled Canyon -->
+      <div id="s3-raw-card" class="s3-panel">
+        <div class="s3-head">
+          <span class="s3-label" style="color:#e06c75;">Raw Unscaled Features</span>
+          <span class="s3-tag" style="background:rgba(224,108,117,0.16);color:#e06c75;">κ &gt; 1000×</span>
+        </div>
+        <svg width="460" height="220" viewBox="0 0 460 220" fill="none">
+          <ellipse cx="230" cy="110" rx="205" ry="26" stroke="#e06c75" stroke-opacity="0.35" stroke-width="2" />
+          <ellipse cx="230" cy="110" rx="150" ry="18" stroke="#e06c75" stroke-opacity="0.55" stroke-width="2" />
+          <ellipse cx="230" cy="110" rx="90" ry="10" stroke="#e06c75" stroke-opacity="0.8" stroke-width="2" />
+          <circle cx="230" cy="110" r="5" fill="#73c991" />
+          <!-- Zigzagging Gradient Descent Path -->
+          <polyline id="s3-zigzag" points="58,76 92,146 130,80 165,138 195,92 220,124" stroke="#f0c674" stroke-width="3" fill="none" stroke-linejoin="round" />
+          <text x="230" y="196" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="14">Income: $25k–$500k vs Credit: 1–12 yrs</text>
+        </svg>
+        <div class="s3-formula">Stretched canyon → gradients zigzag &amp; stall</div>
+      </div>
+
+      <!-- Right: Scaled Bowl + Outlier Immunity -->
+      <div id="s3-scaled-card" class="s3-panel">
+        <div class="s3-head">
+          <span class="s3-label" style="color:#73c991;">Z-Score &amp; Robust Scaling</span>
+          <span class="s3-tag" style="background:rgba(115,201,145,0.16);color:#73c991;">κ ≈ 1.0×</span>
+        </div>
+        <svg width="460" height="220" viewBox="0 0 460 220" fill="none">
+          <circle cx="205" cy="108" r="82" stroke="#58c4dd" stroke-opacity="0.3" stroke-width="2" />
+          <circle cx="205" cy="108" r="54" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="2" />
+          <circle cx="205" cy="108" r="28" stroke="#58c4dd" stroke-opacity="0.85" stroke-width="2" />
+          <circle cx="205" cy="108" r="6" fill="#73c991" />
+          <!-- Direct smooth gradient line -->
+          <line id="s3-direct" x1="126" y1="76" x2="200" y2="106" stroke="#73c991" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Outlier Diamond safely isolated -->
+          <g id="s3-outlier">
+            <rect x="382" y="54" width="22" height="22" fill="#f0c674" stroke="#09090b" stroke-width="2" transform="rotate(45 393 65)" />
+            <text x="393" y="106" text-anchor="middle" fill="#f0c674" font-family="JetBrains Mono" font-size="13">$500k</text>
+            <text x="393" y="124" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="12">Outlier</text>
+          </g>
+        </svg>
+        <div class="s3-formula">x' = (x − Median) / (Q₃ − Q₁) · Fit on Train Only!</div>
+      </div>
+    </div>
+
+    <div id="s3-foot" class="s3-foot">
+      <div>Switch Dataset → Loan Data · Click +Outlier · Compare Min-Max vs Robust IQR</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:#58c4dd;">Zero Data Leakage</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s3-raw-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s3-zigzag", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.6);
+    tl.fromTo("#s3-scaled-card", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }, 6.6);
+    tl.fromTo("#s3-direct", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 8.4);
+    tl.fromTo("#s3-outlier", { opacity: 0, scale: 0.5, transformOrigin: "393px 65px" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 11.4);
+    tl.fromTo("#s3-foot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 13.0);
+    window.__timelines["step3"] = tl;
+  </script>
+</template>

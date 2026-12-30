@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.220
+Press Step or Train in the top bar.
+
+2
+00:00:02.780 --> 00:00:04.980
+Cross-Entropy scores prediction error,
+
+3
+00:00:05.350 --> 00:00:07.650
+then crimson gradient pulses flow backward
+
+4
+00:00:07.700 --> 00:00:10.100
+through the chain rule to nudge every weight downhill.
+
+5
+00:00:10.580 --> 00:00:12.480
+Open Loss and Gradients to spot
+
+6
+00:00:12.530 --> 00:00:15.020
+vanishing or exploding gradients right away.

@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:01.700
+Before training anything,
+
+2
+00:00:01.820 --> 00:00:03.600
+click Dataset in the top bar
+
+3
+00:00:03.650 --> 00:00:05.600
+to see the exact data you are working on.
+
+4
+00:00:06.050 --> 00:00:08.350
+Every row is one real example:
+
+5
+00:00:08.650 --> 00:00:11.750
+gold columns hold raw inputs like Income and City,
+
+6
+00:00:12.020 --> 00:00:15.300
+blue columns show scaled numbers entering Layer 0,
+
+7
+00:00:15.650 --> 00:00:18.200
+and green columns compare the true answer y
+
+8
+00:00:18.250 --> 00:00:20.980
+against the network's live prediction ŷ.

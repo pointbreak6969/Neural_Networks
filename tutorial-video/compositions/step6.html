@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s6-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s6-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: #e06c75;
+    }
+    .s6-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+    .s6-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101013;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .s6-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s6-flow {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 20px 28px;
+    }
+    .s6-bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .s6-subcard {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .s6-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #d4d4d8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step6" data-width="1280" data-height="720">
+    <div id="s6-header" class="s6-top">
+      <div>
+        <div class="s6-kicker">LESSON 07 · LOSS &amp; BACKPROPAGATION</div>
+        <h1 class="s6-title">How Error Flows Backward to Update Weights</h1>
+      </div>
+      <div class="s6-pill">TOP BAR · STEP &amp; TRAIN</div>
+    </div>
+
+    <div class="s6-body">
+      <div class="s6-flow">
+        <svg width="1040" height="190" viewBox="0 0 1040 190" fill="none">
+          <!-- Backward crimson arcs -->
+          <path id="s6-arc1" d="M 870 95 C 740 35, 650 35, 520 95" stroke="#e06c75" stroke-width="4" stroke-dasharray="10 6" />
+          <path id="s6-arc2" d="M 520 95 C 390 35, 300 35, 170 95" stroke="#e06c75" stroke-width="4" stroke-dasharray="10 6" />
+
+          <!-- Backward traveling crimson gradient orbs -->
+          <circle id="s6-grad-p1" cx="870" cy="95" r="10" fill="#e06c75" />
+          <circle id="s6-grad-p2" cx="520" cy="95" r="10" fill="#e06c75" />
+
+          <!-- Layer Nodes -->
+          <circle cx="170" cy="95" r="34" fill="#131920" stroke="#58c4dd" stroke-width="3" />
+          <text x="170" y="100" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="16" font-weight="700">W⁽¹⁾</text>
+
+          <circle cx="520" cy="95" r="34" fill="#1c1914" stroke="#f0c674" stroke-width="3" />
+          <text x="520" y="100" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="16" font-weight="700">W⁽²⁾</text>
+
+          <g id="s6-loss-node">
+            <rect x="810" y="54" width="180" height="82" rx="10" fill="#231216" stroke="#e06c75" stroke-width="3" />
+            <text x="900" y="88" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="17" font-weight="700">BCE Loss</text>
+            <text x="900" y="116" text-anchor="middle" fill="#e06c75" font-family="JetBrains Mono" font-size="15">∂L/∂z = (ŷ − y)/m</text>
+          </g>
+
+          <text x="695" y="34" text-anchor="middle" fill="#e06c75" font-family="JetBrains Mono" font-size="15" font-weight="700">← ∂L/∂W⁽²⁾</text>
+          <text x="345" y="34" text-anchor="middle" fill="#e06c75" font-family="JetBrains Mono" font-size="15" font-weight="700">← Chain Rule ∂L/∂W⁽¹⁾</text>
+          <text x="520" y="168" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="15">Update: θ_new = θ_old − η · Adam(∇L)</text>
+        </svg>
+      </div>
+
+      <div class="s6-bottom-row">
+        <div id="s6-meter" class="s6-subcard">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#73c991;font-weight:700;margin-bottom:10px;">Gradient Flow Meter (Right Panel)</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:14px;">
+            <span style="width:90px;color:#a1a1aa;">Hidden 1</span>
+            <div style="flex:1;height:10px;background:#18181d;border-radius:99px;"><div id="s6-bar1" style="height:10px;width:72%;background:#e06c75;border-radius:99px;"></div></div>
+            <span style="color:#f4f4f5;">0.042</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:14px;">
+            <span style="width:90px;color:#a1a1aa;">Output</span>
+            <div style="flex:1;height:10px;background:#18181d;border-radius:99px;"><div id="s6-bar2" style="height:10px;width:88%;background:#f0c674;border-radius:99px;"></div></div>
+            <span style="color:#f4f4f5;">0.058</span>
+          </div>
+        </div>
+
+        <div id="s6-tip" class="s6-subcard">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#f0c674;font-weight:700;margin-bottom:8px;">Spot Vanishing Gradients Live</div>
+          <div style="font-size:15px;color:#d4d4d8;line-height:1.5;">
+            If deep Sigmoid layers shrink gradients toward 0.0000, the meter flags <strong style="color:#f0c674;">Vanishing</strong> — switch to ReLU + BatchNorm!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s6-foot" class="s6-foot">
+      <div>Shortcut: Press Space to Train/Pause · Press S to step stage-by-stage</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:#e06c75;">Forward → Loss → Backprop → Update</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s6-loss-node", { opacity: 0, scale: 0.85, transformOrigin: "900px 95px" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 2.2);
+    tl.fromTo("#s6-arc1", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.6);
+    tl.fromTo("#s6-grad-p1", { opacity: 0, x: 0 }, { opacity: 1, x: -350, duration: 1.5, ease: "power2.inOut" }, 4.8);
+    tl.to("#s6-grad-p1", { opacity: 0, duration: 0.2 }, 6.3);
+    tl.fromTo("#s6-arc2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.2);
+    tl.fromTo("#s6-grad-p2", { opacity: 0, x: 0 }, { opacity: 1, x: -350, duration: 1.5, ease: "power2.inOut" }, 6.4);
+    tl.to("#s6-grad-p2", { opacity: 0, duration: 0.2 }, 7.9);
+    tl.fromTo("#s6-meter", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 9.8);
+    tl.fromTo("#s6-tip", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 11.2);
+    tl.fromTo("#s6-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 12.6);
+    window.__timelines["step6"] = tl;
+  </script>
+</template>

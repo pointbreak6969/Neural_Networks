@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.600
+On the right is your live dataset and decision boundary.
+
+2
+00:00:03.820 --> 00:00:05.780
+Solid dots are training points,
+
+3
+00:00:05.880 --> 00:00:07.980
+hollow rings are validation points,
+
+4
+00:00:08.060 --> 00:00:11.550
+and the white line separates class 0 from class 1.
+
+5
+00:00:11.760 --> 00:00:15.100
+Click any point to send it through the 3D network,
+
+6
+00:00:15.240 --> 00:00:16.820
+or paint your own points.

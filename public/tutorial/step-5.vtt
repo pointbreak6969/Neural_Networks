@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.380
+Those glowing cyan rings are Batch Normalization.
+
+2
+00:00:03.800 --> 00:00:05.850
+They recenter every hidden neuron
+
+3
+00:00:05.900 --> 00:00:07.980
+to zero mean and unit variance,
+
+4
+00:00:08.220 --> 00:00:10.800
+then rescale with learnable gamma and beta.
+
+5
+00:00:11.450 --> 00:00:13.720
+Toggle BatchNorm in the Network tab,
+
+6
+00:00:13.980 --> 00:00:16.580
+or switch to violet per-sample LayerNorm.

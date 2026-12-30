@@ -1,0 +1,22 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & caches
+/.next/
+/out/
+/build
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Local env & OS files
+.env*
+.DS_Store
+Thumbs.db
+*.log
+
+# HyperFrames & video build caches
+**/.hyperframes/
+**/.media/
+course-videos/.cache/

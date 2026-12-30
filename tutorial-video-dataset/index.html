@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1.0" />
+    <title>Neural Lab 3D — Understanding Your Input &amp; Output Dataset</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      #bg-stage {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 75% 65% at 50% 45%, #14151d 0%, #09090b 78%);
+        z-index: 0;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="21.5"
+      data-width="1280"
+      data-height="720"
+    >
+      <div id="bg-stage" data-layout-ignore></div>
+
+      <div
+        id="dataset"
+        class="clip scene-host"
+        data-composition-id="dataset"
+        data-composition-src="compositions/dataset.html"
+        data-start="0"
+        data-duration="21.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <!-- Synchronized Subtitles Track (Lane 4) -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="21.5"
+        data-track-index="4"
+        data-track-kind="captions"
+        data-width="1280"
+        data-height="720"
+        style="position:absolute;inset:0;z-index:10;pointer-events:none;"
+      ></div>
+
+      <!-- VoiceStudio Narration -->
+      <audio id="voice-dataset" class="clip" src="assets/voice/step_dataset.wav" data-start="0.3" data-duration="20.53" data-volume="1.0" data-track-index="2"></audio>
+
+      <!-- Real Bundled SFX timed to visual column & arrow reveals -->
+      <audio id="sfx-ds-in" class="clip" src="assets/sfx/sfx_006.mp3" data-start="0.05" data-duration="0.55" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-ds-btn" class="clip" src="assets/sfx/sfx_003.mp3" data-start="1.9" data-duration="0.35" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-ds-raw" class="clip" src="assets/sfx/sfx_002.mp3" data-start="7.2" data-duration="0.6" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-ds-scaled" class="clip" src="assets/sfx/sfx_002.mp3" data-start="11.6" data-duration="0.6" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-ds-out" class="clip" src="assets/sfx/sfx_005.mp3" data-start="15.4" data-duration="2.0" data-volume="0.22" data-fade-out="0.6" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

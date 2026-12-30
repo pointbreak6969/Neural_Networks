@@ -1,0 +1,8 @@
+{
+  "name": "neural-lab-3d-dataset-lesson",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "width": 1280,
+  "height": 720,
+  "fps": 30
+}

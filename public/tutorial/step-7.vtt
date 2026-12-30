@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:01.450
+In the Training tab,
+
+2
+00:00:01.600 --> 00:00:04.300
+raise Inverted Dropout to silence random neurons
+
+3
+00:00:04.360 --> 00:00:06.900
+into red wireframe ghosts during training,
+
+4
+00:00:07.180 --> 00:00:08.580
+stopping memorization.
+
+5
+00:00:09.300 --> 00:00:11.380
+Survivors scale up automatically,
+
+6
+00:00:11.500 --> 00:00:14.720
+so switching to Eval Mode restores every neuron cleanly
+
+7
+00:00:14.850 --> 00:00:17.600
+while BatchNorm uses frozen running statistics.

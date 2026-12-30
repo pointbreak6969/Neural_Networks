@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.150
+Welcome to Neural Lab 3D.
+
+2
+00:00:02.450 --> 00:00:04.400
+An artificial neural network transforms
+
+3
+00:00:04.450 --> 00:00:06.250
+input numbers on the left
+
+4
+00:00:06.300 --> 00:00:07.950
+through glowing hidden neurons
+
+5
+00:00:08.000 --> 00:00:09.750
+to predict a probability on the right.
+
+6
+00:00:10.150 --> 00:00:12.250
+Blue fibers mean positive weights,
+
+7
+00:00:12.400 --> 00:00:14.420
+coral fibers mean negative weights,
+
+8
+00:00:14.480 --> 00:00:17.350
+and brighter gold orbs fire stronger signals.

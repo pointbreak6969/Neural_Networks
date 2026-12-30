@@ -1,0 +1,160 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s7-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s7-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: #e06c75;
+    }
+    .s7-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+    .s7-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101013;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .s7-compare {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .s7-card {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .s7-badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .s7-eq {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .s7-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #d4d4d8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step7" data-width="1280" data-height="720">
+    <div id="s7-header" class="s7-top">
+      <div>
+        <div class="s7-kicker">LESSON 08 · DROPOUT &amp; EVAL MODE</div>
+        <h1 class="s7-title">Preventing Overfitting with Inverted Dropout</h1>
+      </div>
+      <div class="s7-pill">TRAINING TAB · TRAIN / EVAL</div>
+    </div>
+
+    <div class="s7-compare">
+      <!-- Train Mode: Dropped Ghosts + Boosted Survivors -->
+      <div id="s7-train-card" class="s7-card">
+        <div class="s7-badge" style="background:rgba(224,108,117,0.16);color:#e06c75;">TRAIN MODE · p = 40%</div>
+        <svg width="450" height="190" viewBox="0 0 450 190" fill="none">
+          <!-- Survivor 1 (Boosted x1.67) -->
+          <g id="s7-surv1">
+            <circle cx="80" cy="95" r="36" fill="#231c10" stroke="#f0c674" stroke-width="3.5" />
+            <circle cx="80" cy="95" r="46" stroke="#f0c674" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="80" y="92" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="15" font-weight="700">h₁</text>
+            <text x="80" y="112" text-anchor="middle" fill="#f0c674" font-family="JetBrains Mono" font-size="13">×1.67</text>
+          </g>
+          <!-- Dropped Ghost 2 -->
+          <g id="s7-drop1">
+            <circle cx="195" cy="95" r="34" fill="#181014" stroke="#e06c75" stroke-width="2.5" stroke-dasharray="6 5" />
+            <line x1="172" y1="72" x2="218" y2="118" stroke="#e06c75" stroke-width="3" />
+            <line x1="218" y1="72" x2="172" y2="118" stroke="#e06c75" stroke-width="3" />
+            <text x="195" y="152" text-anchor="middle" fill="#e06c75" font-family="JetBrains Mono" font-size="13">DROPPED</text>
+          </g>
+          <!-- Survivor 3 -->
+          <g id="s7-surv2">
+            <circle cx="310" cy="95" r="36" fill="#231c10" stroke="#f0c674" stroke-width="3.5" />
+            <circle cx="310" cy="95" r="46" stroke="#f0c674" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="310" y="92" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="15" font-weight="700">h₃</text>
+            <text x="310" y="112" text-anchor="middle" fill="#f0c674" font-family="JetBrains Mono" font-size="13">×1.67</text>
+          </g>
+          <!-- Dropped Ghost 4 -->
+          <g id="s7-drop2">
+            <circle cx="408" cy="95" r="30" fill="#181014" stroke="#e06c75" stroke-width="2.5" stroke-dasharray="6 5" />
+            <line x1="388" y1="75" x2="428" y2="115" stroke="#e06c75" stroke-width="3" />
+            <line x1="428" y1="75" x2="388" y2="115" stroke="#e06c75" stroke-width="3" />
+          </g>
+        </svg>
+        <div class="s7-eq" style="color:#f0c674;">a_drop = (r ⊙ a) / (1 − p)</div>
+      </div>
+
+      <!-- Eval Mode: All Neurons Restored + Frozen Running BN -->
+      <div id="s7-eval-card" class="s7-card">
+        <div class="s7-badge" style="background:rgba(115,201,145,0.16);color:#73c991;">EVAL MODE · DETERMINISTIC</div>
+        <svg width="450" height="190" viewBox="0 0 450 190" fill="none">
+          <circle cx="80" cy="95" r="34" fill="#12211b" stroke="#73c991" stroke-width="3" />
+          <circle cx="190" cy="95" r="34" fill="#12211b" stroke="#73c991" stroke-width="3" />
+          <circle cx="300" cy="95" r="34" fill="#12211b" stroke="#73c991" stroke-width="3" />
+          <circle cx="402" cy="95" r="30" fill="#12211b" stroke="#73c991" stroke-width="3" />
+          <text x="80" y="100" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="14">ON</text>
+          <text x="190" y="100" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="14">ON</text>
+          <text x="300" y="100" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="14">ON</text>
+          <text x="402" y="100" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="14">ON</text>
+          <text x="225" y="160" text-anchor="middle" fill="#58c4dd" font-family="JetBrains Mono" font-size="14">BatchNorm uses frozen μ_run, σ²_run</text>
+        </svg>
+        <div class="s7-eq" style="color:#73c991;">E[a_train] = a_eval · Zero Rescaling Needed</div>
+      </div>
+    </div>
+
+    <div id="s7-foot" class="s7-foot">
+      <div>Shortcut: Press E to toggle Train Mode ↔ Eval Mode in the 3D viewport</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:#b497e7;">L1 Prunes · L2 Smooths</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s7-train-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 1.2);
+    tl.fromTo(["#s7-drop1", "#s7-drop2"], { opacity: 0, scale: 0.75, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.2, ease: "back.out(1.6)" }, 4.2);
+    tl.fromTo(["#s7-surv1", "#s7-surv2"], { scale: 0.9, transformOrigin: "center" }, { scale: 1.04, duration: 0.55, stagger: 0.15, ease: "power2.out" }, 7.8);
+    tl.fromTo("#s7-eval-card", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 11.4);
+    tl.fromTo("#s7-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 14.5);
+    window.__timelines["step7"] = tl;
+  </script>
+</template>

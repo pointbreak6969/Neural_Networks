@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.950
+Raw features with wildly different scales
+
+2
+00:00:03.000 --> 00:00:05.900
+stretch the loss surface into narrow canyons.
+
+3
+00:00:06.200 --> 00:00:09.020
+Open the Data tab to switch between Z-Score,
+
+4
+00:00:09.080 --> 00:00:11.180
+Min-Max, and Robust Scaling,
+
+5
+00:00:11.380 --> 00:00:13.250
+or inject an extreme outlier
+
+6
+00:00:13.320 --> 00:00:16.800
+and watch Robust IQR protect normal values.

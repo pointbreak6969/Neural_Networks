@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1.0" />
+    <title>Neural Lab 3D — Interactive Guided Tutorial</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      #bg-stage {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 75% 65% at 50% 45%, #14151d 0%, #09090b 78%);
+        z-index: 0;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="138.3"
+      data-width="1280"
+      data-height="720"
+    >
+      <div id="bg-stage" data-layout-ignore></div>
+
+      <!-- 8 Chapter Sub-Compositions (timed precisely to VoiceStudio narrations + 1.0s tail) -->
+      <div
+        id="step1"
+        class="clip scene-host"
+        data-composition-id="step1"
+        data-composition-src="compositions/step1.html"
+        data-start="0"
+        data-duration="17.9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step2"
+        class="clip scene-host"
+        data-composition-id="step2"
+        data-composition-src="compositions/step2.html"
+        data-start="17.9"
+        data-duration="17.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step3"
+        class="clip scene-host"
+        data-composition-id="step3"
+        data-composition-src="compositions/step3.html"
+        data-start="35.3"
+        data-duration="17.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step4"
+        class="clip scene-host"
+        data-composition-id="step4"
+        data-composition-src="compositions/step4.html"
+        data-start="52.7"
+        data-duration="16.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step5"
+        class="clip scene-host"
+        data-composition-id="step5"
+        data-composition-src="compositions/step5.html"
+        data-start="69.3"
+        data-duration="17.1"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step6"
+        class="clip scene-host"
+        data-composition-id="step6"
+        data-composition-src="compositions/step6.html"
+        data-start="86.4"
+        data-duration="15.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step7"
+        class="clip scene-host"
+        data-composition-id="step7"
+        data-composition-src="compositions/step7.html"
+        data-start="102.0"
+        data-duration="18.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="step8"
+        class="clip scene-host"
+        data-composition-id="step8"
+        data-composition-src="compositions/step8.html"
+        data-start="120.2"
+        data-duration="18.1"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <!-- Synchronized Subtitles Track (Lane 4) -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="138.3"
+        data-track-index="4"
+        data-track-kind="captions"
+        data-width="1280"
+        data-height="720"
+        style="position:absolute;inset:0;z-index:10;pointer-events:none;"
+      ></div>
+
+      <!-- VoiceStudio Narration Track (Lane 2 — Primary Clock, normalized -15 LUFS) -->
+      <audio id="voice-step1" class="clip" src="assets/voice/step1.wav" data-start="0.3" data-duration="16.9" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step2" class="clip" src="assets/voice/step2.wav" data-start="18.2" data-duration="16.4" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step3" class="clip" src="assets/voice/step3.wav" data-start="35.6" data-duration="16.4" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step4" class="clip" src="assets/voice/step4.wav" data-start="53.0" data-duration="15.6" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step5" class="clip" src="assets/voice/step5.wav" data-start="69.6" data-duration="16.1" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step6" class="clip" src="assets/voice/step6.wav" data-start="86.7" data-duration="14.6" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step7" class="clip" src="assets/voice/step7.wav" data-start="102.3" data-duration="17.2" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="voice-step8" class="clip" src="assets/voice/step8.wav" data-start="120.5" data-duration="17.1" data-volume="1.0" data-track-index="2"></audio>
+
+      <!-- Real Bundled Sound Effects (Lane 3 — Tasteful, voice-safe volumes, placed on visual beats) -->
+      <!-- Step 1: opener chime, node pop, signal pulse whoosh -->
+      <audio id="sfx-s1-open" class="clip" src="assets/sfx/sfx_005.mp3" data-start="0.05" data-duration="1.8" data-volume="0.22" data-fade-out="0.6" data-track-index="3"></audio>
+      <audio id="sfx-s1-pop" class="clip" src="assets/sfx/sfx_002.mp3" data-start="5.2" data-duration="0.6" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s1-whoosh" class="clip" src="assets/sfx/sfx_006.mp3" data-start="10.4" data-duration="0.55" data-volume="0.30" data-track-index="3"></audio>
+
+      <!-- Step 2: scene transition whoosh, click on sample, boundary draw pop -->
+      <audio id="sfx-s2-in" class="clip" src="assets/sfx/sfx_006.mp3" data-start="17.95" data-duration="0.55" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s2-pop" class="clip" src="assets/sfx/sfx_002.mp3" data-start="25.2" data-duration="0.6" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-s2-click" class="clip" src="assets/sfx/sfx_003.mp3" data-start="30.6" data-duration="0.35" data-volume="0.34" data-track-index="3"></audio>
+
+      <!-- Step 3: transition whoosh, outlier pop, robust scaling snap -->
+      <audio id="sfx-s3-in" class="clip" src="assets/sfx/sfx_006.mp3" data-start="35.35" data-duration="0.55" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s3-click" class="clip" src="assets/sfx/sfx_003.mp3" data-start="42.4" data-duration="0.35" data-volume="0.32" data-track-index="3"></audio>
+      <audio id="sfx-s3-snap" class="clip" src="assets/sfx/sfx_002.mp3" data-start="47.2" data-duration="0.6" data-volume="0.30" data-track-index="3"></audio>
+
+      <!-- Step 4: transition whoosh, ReLU hinge bend pop, dead ReLU click -->
+      <audio id="sfx-s4-in" class="clip" src="assets/sfx/sfx_006.mp3" data-start="52.75" data-duration="0.55" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s4-bend" class="clip" src="assets/sfx/sfx_002.mp3" data-start="59.0" data-duration="0.6" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s4-dead" class="clip" src="assets/sfx/sfx_003.mp3" data-start="64.8" data-duration="0.35" data-volume="0.30" data-track-index="3"></audio>
+
+      <!-- Step 5: transition whoosh, BatchNorm halo lock chime, LayerNorm click -->
+      <audio id="sfx-s5-in" class="clip" src="assets/sfx/sfx_006.mp3" data-start="69.35" data-duration="0.55" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s5-halo" class="clip" src="assets/sfx/sfx_005.mp3" data-start="74.5" data-duration="1.6" data-volume="0.20" data-fade-out="0.5" data-track-index="3"></audio>
+      <audio id="sfx-s5-ln" class="clip" src="assets/sfx/sfx_003.mp3" data-start="82.5" data-duration="0.35" data-volume="0.32" data-track-index="3"></audio>
+
+      <!-- Step 6: transition click, backprop reverse wave whoosh, loss drop pop -->
+      <audio id="sfx-s6-click" class="clip" src="assets/sfx/sfx_003.mp3" data-start="86.5" data-duration="0.35" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-s6-back" class="clip" src="assets/sfx/sfx_006.mp3" data-start="92.0" data-duration="0.55" data-volume="0.32" data-track-index="3"></audio>
+      <audio id="sfx-s6-pop" class="clip" src="assets/sfx/sfx_002.mp3" data-start="97.8" data-duration="0.6" data-volume="0.26" data-track-index="3"></audio>
+
+      <!-- Step 7: transition whoosh, dropout silence click, Eval restore chime -->
+      <audio id="sfx-s7-in" class="clip" src="assets/sfx/sfx_006.mp3" data-start="102.05" data-duration="0.55" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s7-drop" class="clip" src="assets/sfx/sfx_003.mp3" data-start="106.5" data-duration="0.35" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-s7-eval" class="clip" src="assets/sfx/sfx_005.mp3" data-start="114.2" data-duration="1.6" data-volume="0.20" data-fade-out="0.5" data-track-index="3"></audio>
+
+      <!-- Step 8: transition click, slider pop, final mastery chime -->
+      <audio id="sfx-s8-click" class="clip" src="assets/sfx/sfx_003.mp3" data-start="120.3" data-duration="0.35" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-s8-pop" class="clip" src="assets/sfx/sfx_002.mp3" data-start="126.5" data-duration="0.6" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s8-end" class="clip" src="assets/sfx/sfx_005.mp3" data-start="134.8" data-duration="2.4" data-volume="0.24" data-fade-out="0.8" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

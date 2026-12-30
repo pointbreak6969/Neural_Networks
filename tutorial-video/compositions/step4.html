@@ -1,0 +1,166 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s4-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: #58c4dd;
+    }
+    .s4-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+    .s4-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101013;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .s4-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .s4-box {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .s4-eq-big {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      color: #f0c674;
+      margin-bottom: 14px;
+    }
+    .s4-note {
+      font-size: 16px;
+      color: #d4d4d8;
+      line-height: 1.5;
+    }
+    .s4-strike {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: rgba(224, 108, 117, 0.1);
+      border: 1px solid rgba(224, 108, 117, 0.35);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #e06c75;
+    }
+    .s4-dead-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #0c0c0f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 15px;
+      color: #a1a1aa;
+    }
+    .s4-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #d4d4d8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step4" data-width="1280" data-height="720">
+    <div id="s4-header" class="s4-top">
+      <div>
+        <div class="s4-kicker">LESSON 05 · WEIGHTED SUMS &amp; ACTIVATIONS</div>
+        <h1 class="s4-title">Bending Space with Non-Linearity</h1>
+      </div>
+      <div class="s4-pill">NETWORK TAB · ACTIVATION</div>
+    </div>
+
+    <div class="s4-grid">
+      <div class="s4-box">
+        <div id="s4-eq" class="s4-eq-big">z = Σ aₖ·wₖ + b &nbsp;→&nbsp; a = φ(z)</div>
+        <p id="s4-desc" class="s4-note">
+          Every neuron combines incoming signals linearly, then applies a non-linear bend such as <strong style="color:#58c4dd;">ReLU</strong>, <strong style="color:#b497e7;">Tanh</strong>, or <strong style="color:#73c991;">GELU</strong>.
+        </p>
+        <div id="s4-linear-warn" class="s4-strike">
+          Linear Collapse: W⁽²⁾(W⁽¹⁾x + b⁽¹⁾) = W_eff · x + b_eff
+        </div>
+        <div id="s4-dead-info" class="s4-dead-row">
+          <svg width="36" height="36">
+            <circle cx="18" cy="18" r="14" fill="#18181d" stroke="#71717a" stroke-width="2" />
+            <text x="18" y="22" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="12">0</text>
+          </svg>
+          <div><strong style="color:#f4f4f5;">Dead ReLU Sphere:</strong> When z ≤ 0, ReLU clips output &amp; gradient to exact 0.00.</div>
+        </div>
+      </div>
+
+      <!-- ReLU vs Linear Graph -->
+      <div id="s4-graph" class="s4-box">
+        <svg width="450" height="300" viewBox="0 0 450 300" fill="none">
+          <!-- Axes -->
+          <line x1="35" y1="210" x2="425" y2="210" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+          <line x1="225" y1="24" x2="225" y2="275" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+          <text x="415" y="232" fill="#a1a1aa" font-family="JetBrains Mono" font-size="14">z</text>
+          <text x="236" y="40" fill="#a1a1aa" font-family="JetBrains Mono" font-size="14">φ(z)</text>
+
+          <!-- Dashed Linear Line (cannot bend) -->
+          <line id="s4-line-linear" x1="75" y1="270" x2="385" y2="48" stroke="#e06c75" stroke-width="2.5" stroke-dasharray="7 6" />
+          <text x="342" y="128" fill="#e06c75" font-family="JetBrains Mono" font-size="14">Linear (flat)</text>
+
+          <!-- ReLU Curve: flat 0 for z <= 0, slope 1 for z > 0 -->
+          <polyline id="s4-line-relu" points="45,210 225,210 385,48" stroke="#58c4dd" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="115" y="72" fill="#58c4dd" font-family="JetBrains Mono" font-size="16" font-weight="700">ReLU: max(0, z)</text>
+
+          <!-- Dead zone highlight -->
+          <g id="s4-dead-dot">
+            <circle cx="135" cy="210" r="9" fill="#18181d" stroke="#f0c674" stroke-width="2.5" />
+            <text x="135" y="190" text-anchor="middle" fill="#f0c674" font-family="JetBrains Mono" font-size="13">z &lt; 0 → 0.00</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div id="s4-foot" class="s4-foot">
+      <div>Try switching Activation to Linear on XOR to witness Linear Collapse live</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:#58c4dd;">ReLU · Leaky · Tanh · GELU</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo(["#s4-eq", "#s4-desc"], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.2, ease: "power2.out" }, 0.9);
+    tl.fromTo("#s4-graph", { opacity: 0, scale: 0.94, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 2.6);
+    tl.fromTo("#s4-line-relu", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 3.8);
+    tl.fromTo("#s4-linear-warn", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 6.3);
+    tl.fromTo("#s4-line-linear", { opacity: 0 }, { opacity: 0.9, duration: 0.5 }, 6.5);
+    tl.fromTo(["#s4-dead-info", "#s4-dead-dot"], { opacity: 0, scale: 0.85, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.2, ease: "back.out(1.4)" }, 11.2);
+    tl.fromTo("#s4-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 13.0);
+    window.__timelines["step4"] = tl;
+  </script>
+</template>

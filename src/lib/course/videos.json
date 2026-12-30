@@ -1,0 +1,229 @@
+{
+  "what-is-ann": {
+    "title": "What is a neural network?",
+    "seconds": 47,
+    "transcript": [
+      "Maya has an exam tomorrow. 6 hours of study, 7 hours of sleep. Will Maya pass?",
+      "A good teacher can guess, because that teacher has seen hundreds of students before.",
+      "An artificial neural network does the same thing. It looks at many past examples, and finds the pattern by itself.",
+      "Numbers go in on the left. Small units called neurons mix them together. And one answer comes out on the right.",
+      "Here, the answer is 91%. The network thinks Maya will probably pass.",
+      "Nobody typed in the rule. The network learned it from examples. That is the whole idea. Next, let's look inside one neuron."
+    ]
+  },
+  "one-neuron": {
+    "title": "Inside one neuron",
+    "seconds": 64,
+    "transcript": [
+      "This is one neuron. It has a very small job. Numbers go in, and one number comes out.",
+      "Every input has a weight. The weight says how much that input matters. Study gets 0.6. Sleep gets 0.3.",
+      "First, the neuron multiplies. 6 × 0.6 = 3.6 7 × 0.3 = 2.1",
+      "Then it adds them up, with one extra number called the bias. The bias is a starting push, up or down. Here it is −4. So the total is 1.7.",
+      "Last step: the activation. It squeezes any total into a number between 0 and 1. 1.7 becomes 0.85. So this neuron says 85%.",
+      "Multiply, add, squeeze. That is all a neuron does. Change the weights, and you change the answer."
+    ]
+  },
+  "the-network": {
+    "title": "From one neuron to a network",
+    "seconds": 62,
+    "transcript": [
+      "One neuron can only draw one straight line between pass and fail. But real patterns have corners and curves. So we connect several neurons.",
+      "This is the input layer. It does no thinking. It just holds Maya's numbers: 6 hours of study, 7 hours of sleep.",
+      "Next comes the hidden layer. Every input goes to every neuron. Each line is a weight, and each neuron has its own set.",
+      "So each one can look for something different. One might react to enough study. Another, to enough sleep. Another, to being worn out.",
+      "Their answers feed the last neuron, the output layer. It multiplies, adds and squeezes too, and says 91%.",
+      "Numbers in, answer out, always left to right. This trip is called the forward pass."
+    ]
+  },
+  "how-it-learns": {
+    "title": "How a network learns",
+    "seconds": 54,
+    "transcript": [
+      "A new network knows nothing. Its weights are random, so its first guess is random too.",
+      "We show it Maya, who really passed. The network says 22%. The right answer was 100%.",
+      "The gap between guess and truth is called the loss. Big gap, big loss.",
+      "Now the clever part: backpropagation. We go backwards through the network and ask every weight: how much of this mistake was yours?",
+      "Then each weight moves a tiny step in the direction that shrinks the loss. That is called gradient descent. Like walking downhill, one small step at a time.",
+      "Guess, measure, trace back, adjust. Repeat that hundreds of times, and bad guesses turn into good ones."
+    ]
+  },
+  "the-data": {
+    "title": "The data, and what we expect",
+    "seconds": 55,
+    "transcript": [
+      "Time to build one yourself. This is our data: 120 students. We made them up, to keep things simple.",
+      "Every row is one student. Two inputs: hours studied, and hours slept. One answer: did they pass?",
+      "Now put every student on a map. More study is further right. More sleep is higher up. Green passed, red failed.",
+      "See the pattern? Passing needs both. Lots of study with very little sleep still fails.",
+      "We hide 30 students from the network. That is the test. Can it judge students it has never seen?",
+      "And here is the result we want. The network should colour this map by itself: green where students pass, red where they fail."
+    ]
+  },
+  "the-buttons": {
+    "title": "What each button does",
+    "seconds": 49,
+    "transcript": [
+      "Now you train it by hand, one button at a time. Here is what each button does.",
+      "One. Make a guess. Maya's numbers travel left to right, and a prediction comes out.",
+      "Two. Measure the mistake. We compare the guess with the real result. The gap is the loss.",
+      "Three. Trace the blame. The error travels backwards, and every weight learns which way to move. Nothing changes yet.",
+      "Four. Adjust the weights. Now every weight takes one small step, and the next guess is a little better.",
+      "Those four buttons are one training round. The train button repeats them for you, again and again, while the loss goes down."
+    ]
+  },
+  "why-activation": {
+    "title": "Why neurons need a bend",
+    "seconds": 44,
+    "transcript": [
+      "Remember the squeeze at the end of every neuron? Take it out, and something strange happens.",
+      "However many layers you stack, the network can only draw a straight line.",
+      "Because multiply and add, then multiply and add again, is still just multiply and add.",
+      "The activation adds a bend. With bends, the network can wrap around a group.",
+      "Sigmoid squeezes between 0 and 1. Tanh squeezes between −1 and 1. ReLU turns every negative number into zero.",
+      "Next, you will switch the bend off, watch the network fail, and switch it back on."
+    ]
+  },
+  "why-scaling": {
+    "title": "Why we scale the numbers",
+    "seconds": 42,
+    "transcript": [
+      "A bank looks at two numbers. Income: 60,000. Years of credit history: 4.",
+      "To a network, the big number simply shouts louder. The small one is drowned out, and learning stalls.",
+      "So we scale the numbers first. Take away the average, divide by the spread, and both sit around zero, at a similar size.",
+      "One rule. Work out the average and the spread from the training rows only. The hidden test must stay hidden.",
+      "Next, you train once with raw numbers, and once with scaled numbers. Same network, same data."
+    ]
+  },
+  "overfitting": {
+    "title": "Memorising is not learning",
+    "seconds": 38,
+    "transcript": [
+      "Picture a student who memorises last year's answers. Perfect on the old questions. Lost on the new ones.",
+      "Networks do this too. It is called overfitting.",
+      "The loss on training data keeps falling. But the loss on hidden data climbs back up.",
+      "One cure is dropout. In every round, some random neurons are switched off.",
+      "So no neuron can lean on its neighbour. The network has to learn patterns that last.",
+      "When training ends, every neuron comes back on. Next, you will try it yourself."
+    ]
+  },
+  "batch-norm": {
+    "title": "Keeping deep networks steady",
+    "seconds": 41,
+    "transcript": [
+      "In a deep network, every layer feeds the next one.",
+      "If one layer's numbers drift away, the next layer has to chase them. Learning slows down.",
+      "Batch normalisation steadies them. It takes a small group of examples, centres each neuron's totals on zero, and gives them a standard spread.",
+      "Then two learned numbers, gamma and beta, can stretch or shift them, if that helps.",
+      "After training, it uses saved averages, so one example always gets the same answer.",
+      "Next, train a deep network without it, and then with it."
+    ]
+  },
+  "six-datasets": {
+    "title": "Six datasets to practise on",
+    "seconds": 62,
+    "transcript": [
+      "A dataset is a collection of examples. Each example has numbers that go in, and an answer we already know.",
+      "You have met the students. Study and sleep go in. Pass or fail comes out.",
+      "XOR has four corners. Opposite corners share a colour. One straight line can never split them.",
+      "The ring has one group in the middle, and the other group all around it.",
+      "The spiral is two arms, wound around each other. It is the hardest shape of the six.",
+      "The loan data looks more like real life. Big incomes, small numbers of years, the name of a city, and even a few blanks.",
+      "The noisy clusters overlap, and some labels are simply wrong. A perfect score is not possible here.",
+      "Why so many? Because each one makes a different problem easy to see. Next, meet them one by one."
+    ]
+  },
+  "scaling-methods": {
+    "title": "Three ways to scale",
+    "seconds": 69,
+    "transcript": [
+      "First, the data. 96 people who asked a bank for a loan. Income, years of credit history and city go in. Approved or declined comes out.",
+      "Look at the income column alone. Every dot is one person. There are three common ways to scale it.",
+      "Min-max squeezes everything between 0 and 1. The lowest income becomes 0, the highest becomes 1.",
+      "Z-score puts the average at 0, then counts how many typical steps away each person is.",
+      "Robust scaling puts the middle person at 0, and measures with the middle half of the group.",
+      "Now one very rich person walks in. With min-max, everyone else is crushed into a corner. Z-score squashes them too, but less. Robust hardly notices.",
+      "So Z-score is a good first choice. If your data has extreme values, try robust. Next, train the same network with each one."
+    ]
+  },
+  "encoding": {
+    "title": "Turning words into numbers",
+    "seconds": 64,
+    "transcript": [
+      "These are the same loan applicants. This time, look at the city.",
+      "A network can only multiply and add. And you cannot multiply the word Chicago.",
+      "Ordinal encoding just numbers the list. It is short, but it tells a small lie: that the cities have an order, and Chicago is the biggest.",
+      "One-hot encoding gives every city its own switch. One is on, the others are off. There is no false order, but every city costs one more input.",
+      "Target encoding swaps the city for its approval rate. One number, and it means something. But work it out from the training rows only, or the answers leak in.",
+      "Only a few categories? Use one-hot. A real order, like small, medium, large? Use ordinal. Hundreds of categories? Consider target.",
+      "Next, you will feed the network all three."
+    ]
+  },
+  "gradients": {
+    "title": "What a gradient is",
+    "seconds": 73,
+    "transcript": [
+      "We are back with our class of 120 students. Study and sleep go in. Pass or fail comes out.",
+      "Take one single weight in that network. Turn it up or down, and the loss changes. Draw every position, and you get a valley. Low is good.",
+      "The gradient is the slope at the spot where you stand. It tells you two things. Which way is uphill, and how steep it is.",
+      "So we step the other way, downhill. A steep slope gives a big step. A gentle slope gives a small one. At the bottom the slope is 0, and we stop.",
+      "The learning rate sets the length of your stride. Too small, and you crawl. Too big, and you jump right over the valley.",
+      "Every weight has its own slope. Backpropagation finds them all, from the last layer back to the first.",
+      "In a deep network, the slopes can shrink on the way back. This is called a vanishing gradient. The first layers then hardly learn at all.",
+      "Next, walk down a real valley yourself."
+    ]
+  },
+  "activations": {
+    "title": "Six activation functions",
+    "seconds": 78,
+    "transcript": [
+      "Our dataset is the ring. 120 dots. Two numbers go in: how far right, and how far up. Green or red comes out.",
+      "A neuron needs a bend to draw a round border. Here are the bends you can choose from.",
+      "Sigmoid gives a number from 0 to 1. Both ends are flat. Flat means no slope, so learning can fade.",
+      "Tanh goes from −1 to 1. It is centred on 0, and often learns faster than sigmoid.",
+      "ReLU turns negatives into 0, and keeps positives as they are. It is simple and quick. But a neuron stuck on the flat side stops learning. We say it is dead.",
+      "Leaky ReLU keeps a small slope on that side, so a stuck neuron can recover.",
+      "GELU is a smooth version of ReLU. Many language models use it.",
+      "And linear is no bend at all. Hidden layers should not use it.",
+      "Not sure? ReLU is a good first choice for hidden layers. Next, race all six on the ring."
+    ]
+  },
+  "hidden-layers": {
+    "title": "One hidden layer, or more?",
+    "seconds": 61,
+    "transcript": [
+      "Our dataset is the spiral. 120 dots in two arms. How far right and how far up go in. Which arm it belongs to comes out.",
+      "With no hidden layer, the network can only draw a straight line. On a spiral, that is little better than guessing.",
+      "Add one hidden layer. Each neuron draws its own soft line, and the output blends them into a curve.",
+      "Add a second hidden layer. It never sees the dots. It only sees the first layer's answers, and builds bigger shapes from them.",
+      "A third can build on those shapes again.",
+      "But more layers are not always better. Every layer adds more numbers to learn, so it takes longer, and it can start to memorise.",
+      "Start small. Add a layer only while the score on hidden data improves. Next, train all four on the spiral."
+    ]
+  },
+  "starting-weights": {
+    "title": "Where the weights start",
+    "seconds": 61,
+    "transcript": [
+      "Our dataset is XOR. 120 dots in four corners. Opposite corners share a colour. The network has to say green or red.",
+      "Before the first round, every weight needs a starting value. Choosing them is called weight initialisation.",
+      "Start them all at 0, and every neuron is an exact copy. They get the same blame and make the same change, so the network never learns.",
+      "Start them too large, and every neuron is pushed to its limit. The slope there is almost flat, so learning can get stuck.",
+      "The answer is small random numbers that fit the size of the layer. More inputs, smaller weights.",
+      "Xavier does this for sigmoid and tanh. He starts a little larger, because ReLU throws half of its signal away.",
+      "Next, start the same network in four ways."
+    ]
+  },
+  "batch-or-layer": {
+    "title": "Batch norm or layer norm?",
+    "seconds": 57,
+    "transcript": [
+      "Our dataset is the ring again. Green in the middle, red around it. This time the network has four hidden layers.",
+      "Here are the totals inside one layer. Each row is one dot. Each column is one neuron.",
+      "Batch norm works down a column. One neuron, compared across the whole group of dots.",
+      "Layer norm works along a row. One dot, compared across all of its neurons.",
+      "So batch norm needs a good sized group. With only two dots, the average is a wild guess. Layer norm does not mind. It never looks at the other dots.",
+      "Do not mix this up with scaling. Scaling fixes the data once, before it goes in. Normalisation works inside the network, in every round.",
+      "Next, test both, with big groups and with tiny ones."
+    ]
+  }
+}

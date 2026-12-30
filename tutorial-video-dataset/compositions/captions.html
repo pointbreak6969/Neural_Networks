@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      overflow: visible;
+      pointer-events: none;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      height: 76px;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      text-align: center;
+      padding: 0 64px;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+    }
+    .cap-pill {
+      display: inline-block;
+      max-width: 1120px;
+      background: rgba(9, 9, 11, 0.94);
+      border: 1.5px solid rgba(240, 198, 116, 0.44);
+      border-radius: 10px;
+      padding: 11px 26px;
+      color: #f4f4f5;
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1280" data-height="720" data-duration="21.5">
+    <div class="cap-stage">
+      <div id="cap-ds-01" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">Before training anything,</span>
+      </div>
+      <div id="cap-ds-02" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">click Dataset in the top bar</span>
+      </div>
+      <div id="cap-ds-03" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">to see the exact data you are working on.</span>
+      </div>
+      <div id="cap-ds-04" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">Every row is one real example:</span>
+      </div>
+      <div id="cap-ds-05" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">gold columns hold raw inputs like Income and City,</span>
+      </div>
+      <div id="cap-ds-06" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">blue columns show scaled numbers entering Layer 0,</span>
+      </div>
+      <div id="cap-ds-07" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">and green columns compare the true answer y</span>
+      </div>
+      <div id="cap-ds-08" class="cap-group" data-layout-allow-overlap>
+        <span class="cap-pill">against the network's live prediction ŷ.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cap-ds-01", { visibility: "visible", opacity: 0, y: 6 }, 0.300);
+    tl.to("#cap-ds-01", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 0.300);
+    tl.to("#cap-ds-01", { opacity: 0, duration: 0.12, ease: "power2.in" }, 1.580);
+    tl.set("#cap-ds-01", { opacity: 0, visibility: "hidden" }, 1.700);
+    tl.set("#cap-ds-02", { visibility: "visible", opacity: 0, y: 6 }, 1.820);
+    tl.to("#cap-ds-02", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 1.820);
+    tl.to("#cap-ds-02", { opacity: 0, duration: 0.12, ease: "power2.in" }, 3.480);
+    tl.set("#cap-ds-02", { opacity: 0, visibility: "hidden" }, 3.600);
+    tl.set("#cap-ds-03", { visibility: "visible", opacity: 0, y: 6 }, 3.650);
+    tl.to("#cap-ds-03", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 3.650);
+    tl.to("#cap-ds-03", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.480);
+    tl.set("#cap-ds-03", { opacity: 0, visibility: "hidden" }, 5.600);
+    tl.set("#cap-ds-04", { visibility: "visible", opacity: 0, y: 6 }, 6.050);
+    tl.to("#cap-ds-04", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 6.050);
+    tl.to("#cap-ds-04", { opacity: 0, duration: 0.12, ease: "power2.in" }, 8.230);
+    tl.set("#cap-ds-04", { opacity: 0, visibility: "hidden" }, 8.350);
+    tl.set("#cap-ds-05", { visibility: "visible", opacity: 0, y: 6 }, 8.650);
+    tl.to("#cap-ds-05", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 8.650);
+    tl.to("#cap-ds-05", { opacity: 0, duration: 0.12, ease: "power2.in" }, 11.630);
+    tl.set("#cap-ds-05", { opacity: 0, visibility: "hidden" }, 11.750);
+    tl.set("#cap-ds-06", { visibility: "visible", opacity: 0, y: 6 }, 12.020);
+    tl.to("#cap-ds-06", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 12.020);
+    tl.to("#cap-ds-06", { opacity: 0, duration: 0.12, ease: "power2.in" }, 15.180);
+    tl.set("#cap-ds-06", { opacity: 0, visibility: "hidden" }, 15.300);
+    tl.set("#cap-ds-07", { visibility: "visible", opacity: 0, y: 6 }, 15.650);
+    tl.to("#cap-ds-07", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 15.650);
+    tl.to("#cap-ds-07", { opacity: 0, duration: 0.12, ease: "power2.in" }, 18.080);
+    tl.set("#cap-ds-07", { opacity: 0, visibility: "hidden" }, 18.200);
+    tl.set("#cap-ds-08", { visibility: "visible", opacity: 0, y: 6 }, 18.250);
+    tl.to("#cap-ds-08", { opacity: 1, y: 0, duration: 0.140, ease: "power2.out" }, 18.250);
+    tl.to("#cap-ds-08", { opacity: 0, duration: 0.12, ease: "power2.in" }, 20.860);
+    tl.set("#cap-ds-08", { opacity: 0, visibility: "hidden" }, 20.980);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

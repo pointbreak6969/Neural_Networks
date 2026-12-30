@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>How a network learns</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend.woff2") format("woff2"); font-weight: 300 800; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #15181f; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Lexend", sans-serif; color: #f4f4f5; }
+      #board { position: absolute; inset: 0; background-color: #15181f; background-image: radial-gradient(circle, rgba(255,255,255,0.075) 1.6px, transparent 1.8px); background-size: 48px 48px; }
+      #art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #art text { font-family: "Lexend", sans-serif; }
+      .cap { position: absolute; z-index: 5; opacity: 0; font-size: 50px; line-height: 1.26; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 0 14px #15181f, 0 0 6px #15181f, 0 0 3px #15181f; }
+      
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="how-it-learns" data-start="0" data-duration="53.87" data-width="1920" data-height="1080">
+      <div id="board" data-layout-ignore></div>
+      <svg id="art" viewBox="0 0 1920 1080" data-track-kind="graphics">
+        <g id="net" ><g id="n-e1" ><path id="n-a00" d="M297.31 448.17 L522.69 391.83" fill="none" stroke="#58c4dd" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-a01" d="M293.56 503.43 L526.44 596.57" fill="none" stroke="#ee7d86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-a02" d="M272.07 535.17 L547.93 824.83" fill="none" stroke="#ee7d86" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-a10" d="M272.07 724.83 L547.93 435.17" fill="none" stroke="#58c4dd" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-a11" d="M293.56 756.57 L526.44 663.43" fill="none" stroke="#ee7d86" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-a12" d="M297.31 811.83 L522.69 868.17" fill="none" stroke="#58c4dd" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></g><g id="n-e2" ><path id="n-b0" d="M685.46 419.05 L917.77 570.05" fill="none" stroke="#ee7d86" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-b1" d="M700 630 L900 630" fill="none" stroke="#ee7d86" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="n-b2" d="M685.46 840.95 L917.77 689.95" fill="none" stroke="#ee7d86" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></g><circle id="n-pa00" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pa01" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pa02" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pa10" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pa11" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pa12" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pb0" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pb1" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><circle id="n-pb2" cx="-50" cy="-50" r="13" fill="#f0c674" stroke="none" stroke-width="0" opacity="0"/><g id="n-i0" ><circle id="n-i0-c" cx="210" cy="470" r="84" fill="#1f242e" stroke="#58c4dd" stroke-width="7"/><text id="n-i0-t" x="210" y="488.75" fill="#f4f4f5" font-size="52.08" font-weight="600" text-anchor="middle">6</text></g><g id="n-i1" ><circle id="n-i1-c" cx="210" cy="790" r="84" fill="#1f242e" stroke="#58c4dd" stroke-width="7"/><text id="n-i1-t" x="210" y="808.75" fill="#f4f4f5" font-size="52.08" font-weight="600" text-anchor="middle">7</text></g><g id="n-h0" ><circle id="n-h0-c" cx="610" cy="370" r="84" fill="#1f242e" stroke="#f0c674" stroke-width="7"/><text id="n-h0-t" x="610" y="388.75" fill="#f4f4f5" font-size="52.08" font-weight="600" text-anchor="middle"></text></g><g id="n-h1" ><circle id="n-h1-c" cx="610" cy="630" r="84" fill="#1f242e" stroke="#f0c674" stroke-width="7"/><text id="n-h1-t" x="610" y="648.75" fill="#f4f4f5" font-size="52.08" font-weight="600" text-anchor="middle"></text></g><g id="n-h2" ><circle id="n-h2-c" cx="610" cy="890" r="84" fill="#1f242e" stroke="#f0c674" stroke-width="7"/><text id="n-h2-t" x="610" y="908.75" fill="#f4f4f5" font-size="52.08" font-weight="600" text-anchor="middle"></text></g><g id="n-o" ><circle id="n-o-c" cx="1010" cy="630" r="104" fill="#1f242e" stroke="#7fd19b" stroke-width="7"/><text id="n-o-t" x="1010" y="650.97" fill="#f4f4f5" font-size="58.24000000000001" font-weight="600" text-anchor="middle">?</text></g></g><g id="b" ><rect x="1650" y="290" width="150" height="600" rx="14" fill="#1f242e" stroke="#3a4150" stroke-width="4"/><rect id="b-fill" x="1656" y="884" width="138" height="1" rx="8" fill="#f0c674" stroke="none" stroke-width="0"/><g id="b-gap" ><rect id="b-gapr" x="1656" y="298" width="138" height="10" rx="6" fill="#ee7d86" stroke="none" stroke-width="0" opacity="0.55"/></g></g><g id="b-truth" ><path d="M1624 294 H1826" fill="none" stroke="#7fd19b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="1725" y="266" fill="#7fd19b" font-size="34" font-weight="600" text-anchor="middle">truth 100%</text></g><g id="b-guess" ><text id="b-gt" x="1725" y="944" fill="#f0c674" font-size="34" font-weight="600" text-anchor="middle">guess 22%</text></g><g id="hill" ><path id="hl" d="M200 420 L225.4 437.82 L250.8 455.35 L276.2 472.6 L301.6 489.56 L327 506.23 L352.4 522.6 L377.8 538.68 L403.2 554.46 L428.6 569.95 L454 585.13 L479.4 600 L504.8 614.57 L530.2 628.82 L555.6 642.77 L581 656.39 L606.4 669.7 L631.8 682.69 L657.2 695.34 L682.6 707.67 L708 719.66 L733.4 731.32 L758.8 742.63 L784.2 753.6 L809.6 764.21 L835 774.47 L860.4 784.37 L885.8 793.89 L911.2 803.05 L936.6 811.82 L962 820.21 L987.4 828.2 L1012.8 835.78 L1038.2 842.96 L1063.6 849.7 L1089 856.01 L1114.4 861.88 L1139.8 867.27 L1165.2 872.19 L1190.6 876.6 L1216 880.48 L1241.4 883.8 L1266.8 886.51 L1292.2 888.54 L1317.6 889.78 L1343 889.76 L1368.4 888.5 L1393.8 886.45 L1419.2 883.73 L1444.6 880.4 L1470 876.5 L1495.4 872.08 L1520.8 867.15 L1546.2 861.74 L1571.6 855.87 L1597 849.55 L1622.4 842.79 L1647.8 835.61 L1673.2 828.01 L1698.6 820.01 L1724 811.62" fill="none" stroke="#58c4dd" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><text id="hl1" x="250" y="428" fill="#f4f4f5" font-size="40" font-weight="500" text-anchor="middle"></text><text id="hb" x="1330" y="978" fill="#7fd19b" font-size="38" font-weight="600" text-anchor="middle">smallest loss</text><text id="ht" x="420" y="400" fill="#ee7d86" font-size="38" font-weight="600" text-anchor="middle">big loss</text><circle cx="1330" cy="885" r="15" fill="#7fd19b" stroke="none" stroke-width="0"/><circle id="ball" cx="330" cy="464.17" r="40" fill="#f0c674" stroke="none" stroke-width="0"/></g><g id="rc" ><rect x="790" y="912" width="440" height="84" rx="18" fill="#1f242e" stroke="#3a4150" stroke-width="3"/><text id="rt" x="1010" y="969" fill="#f0c674" font-size="44" font-weight="600" text-anchor="middle">round 1</text></g>
+      </svg>
+      <div id="captions" data-track-kind="captions" data-layout-allow-overlap>
+        <div id="cap-1" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-1-0">A</span> <span id="cap-1-1">new</span> <span id="cap-1-2">network</span> <span id="cap-1-3">knows</span> <span id="cap-1-4">nothing.</span></div>
+        <div id="cap-2" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-2-0">Its</span> <span id="cap-2-1">weights</span> <span id="cap-2-2">are</span> <span id="cap-2-3">random,</span></div>
+        <div id="cap-3" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-3-0">so</span> <span id="cap-3-1">its</span> <span id="cap-3-2">first</span> <span id="cap-3-3">guess</span> <span id="cap-3-4">is</span> <span id="cap-3-5">random</span> <span id="cap-3-6">too.</span></div>
+        <div id="cap-4" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-4-0">We</span> <span id="cap-4-1">show</span> <span id="cap-4-2">it</span> <span id="cap-4-3">Maya,</span> <span id="cap-4-4">who</span> <span id="cap-4-5">really</span> <span id="cap-4-6">passed.</span></div>
+        <div id="cap-5" class="cap" style="left:1180px;width:420px;top:700px;text-align:right"><span id="cap-5-0">The</span> <span id="cap-5-1">network</span> <span id="cap-5-2">says</span> <span id="cap-5-3">22%.</span></div>
+        <div id="cap-6" class="cap" style="left:1180px;width:420px;top:200px;text-align:right"><span id="cap-6-0">The</span> <span id="cap-6-1">right</span> <span id="cap-6-2">answer</span> <span id="cap-6-3">was</span> <span id="cap-6-4">100%.</span></div>
+        <div id="cap-7" class="cap" style="left:1180px;width:420px;top:400px;text-align:right"><span id="cap-7-0">The</span> <span id="cap-7-1">gap</span> <span id="cap-7-2">between</span> <span id="cap-7-3">guess</span> <span id="cap-7-4">and</span> <span id="cap-7-5">truth</span></div>
+        <div id="cap-8" class="cap" style="left:1180px;width:420px;top:400px;text-align:right"><span id="cap-8-0">is</span> <span id="cap-8-1">called</span> <span id="cap-8-2">the</span> <span id="cap-8-3">loss.</span></div>
+        <div id="cap-9" class="cap" style="left:1180px;width:420px;top:400px;text-align:right"><span id="cap-9-0">Big</span> <span id="cap-9-1">gap,</span> <span id="cap-9-2">big</span> <span id="cap-9-3">loss.</span></div>
+        <div id="cap-10" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-10-0">Now</span> <span id="cap-10-1">the</span> <span id="cap-10-2">clever</span> <span id="cap-10-3">part:</span> <span id="cap-10-4">backpropagation.</span></div>
+        <div id="cap-11" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-11-0">We</span> <span id="cap-11-1">go</span> <span id="cap-11-2">backwards</span> <span id="cap-11-3">through</span> <span id="cap-11-4">the</span> <span id="cap-11-5">network</span></div>
+        <div id="cap-12" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-12-0">and</span> <span id="cap-12-1">ask</span> <span id="cap-12-2">every</span> <span id="cap-12-3">weight:</span></div>
+        <div id="cap-13" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-13-0">how</span> <span id="cap-13-1">much</span> <span id="cap-13-2">of</span> <span id="cap-13-3">this</span> <span id="cap-13-4">mistake</span> <span id="cap-13-5">was</span> <span id="cap-13-6">yours?</span></div>
+        <div id="cap-14" class="cap" style="left:560px;width:800px;bottom:750px;text-align:center"><span id="cap-14-0">Then</span> <span id="cap-14-1">each</span> <span id="cap-14-2">weight</span> <span id="cap-14-3">moves</span> <span id="cap-14-4">a</span> <span id="cap-14-5">tiny</span> <span id="cap-14-6">step</span></div>
+        <div id="cap-15" class="cap" style="left:560px;width:800px;bottom:750px;text-align:center"><span id="cap-15-0">in</span> <span id="cap-15-1">the</span> <span id="cap-15-2">direction</span> <span id="cap-15-3">that</span> <span id="cap-15-4">shrinks</span> <span id="cap-15-5">the</span> <span id="cap-15-6">loss.</span></div>
+        <div id="cap-16" class="cap" style="left:560px;width:800px;bottom:750px;text-align:center"><span id="cap-16-0">That</span> <span id="cap-16-1">is</span> <span id="cap-16-2">called</span> <span id="cap-16-3">gradient</span> <span id="cap-16-4">descent.</span></div>
+        <div id="cap-17" class="cap" style="left:560px;width:800px;bottom:750px;text-align:center"><span id="cap-17-0">Like</span> <span id="cap-17-1">walking</span> <span id="cap-17-2">downhill,</span> <span id="cap-17-3">one</span> <span id="cap-17-4">small</span> <span id="cap-17-5">step</span> <span id="cap-17-6">at</span> <span id="cap-17-7">a</span> <span id="cap-17-8">time.</span></div>
+        <div id="cap-18" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-18-0">Guess,</span> <span id="cap-18-1">measure,</span> <span id="cap-18-2">trace</span> <span id="cap-18-3">back,</span> <span id="cap-18-4">adjust.</span></div>
+        <div id="cap-19" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-19-0">Repeat</span> <span id="cap-19-1">that</span> <span id="cap-19-2">hundreds</span> <span id="cap-19-3">of</span> <span id="cap-19-4">times,</span></div>
+        <div id="cap-20" class="cap" style="left:160px;width:900px;bottom:870px;text-align:center"><span id="cap-20-0">and</span> <span id="cap-20-1">bad</span> <span id="cap-20-2">guesses</span> <span id="cap-20-3">turn</span> <span id="cap-20-4">into</span> <span id="cap-20-5">good</span> <span id="cap-20-6">ones.</span></div>
+      </div>
+      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="53.87" data-volume="1" data-track-index="2"></audio>
+      <audio id="sfx-1-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="2.828" data-duration="0.4" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="sfx-2-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="3.528" data-duration="0.4" data-volume="0.3" data-track-index="4"></audio>
+      <audio id="sfx-3-pop" class="clip" src="assets/sfx/pop.mp3" data-start="11.76" data-duration="0.72" data-volume="0.22" data-track-index="5"></audio>
+      <audio id="sfx-4-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="15.406" data-duration="0.37" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx-5-error" class="clip" src="assets/sfx/error.mp3" data-start="19.227" data-duration="1.62" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="sfx-6-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="27.395" data-duration="0.57" data-volume="0.2" data-track-index="5"></audio>
+      <audio id="sfx-7-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="34.956" data-duration="0.37" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-8-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="36.83" data-duration="0.37" data-volume="0.32" data-track-index="4"></audio>
+      <audio id="sfx-9-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="38.705" data-duration="0.37" data-volume="0.27999999999999997" data-track-index="5"></audio>
+      <audio id="sfx-10-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="40.579" data-duration="0.37" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-11-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.454" data-duration="0.37" data-volume="0.19999999999999998" data-track-index="4"></audio>
+      <audio id="sfx-12-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="47.795" data-duration="0.4" data-volume="0.28" data-track-index="5"></audio>
+      <audio id="sfx-13-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="48.925" data-duration="0.4" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-14-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="50.055" data-duration="0.4" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-15-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="51.185" data-duration="0.4" data-volume="0.28" data-track-index="5"></audio>
+      <audio id="sfx-16-chime" class="clip" src="assets/sfx/chime.mp3" data-start="51.974" data-duration="1.9" data-volume="0.34" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#n-e1 path, #n-e2 path", {"strokeDashoffset":1,"opacity":0}, {"strokeDashoffset":0,"opacity":1,"duration":0.5,"ease":"power2.inOut","stagger":0.07}, 2.77);
+      tl.fromTo("#n-pa00", {attr:{cx:210,cy:470}}, {attr:{cx:610,cy:370}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.17);
+      tl.fromTo("#n-pa00", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.17).to("#n-pa00", {opacity:0, duration:0.1}, 4.69);
+      tl.fromTo("#n-pa01", {attr:{cx:210,cy:470}}, {attr:{cx:610,cy:630}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.17);
+      tl.fromTo("#n-pa01", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.17).to("#n-pa01", {opacity:0, duration:0.1}, 4.69);
+      tl.fromTo("#n-pa02", {attr:{cx:210,cy:470}}, {attr:{cx:610,cy:890}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.17);
+      tl.fromTo("#n-pa02", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.17).to("#n-pa02", {opacity:0, duration:0.1}, 4.69);
+      tl.fromTo("#n-pa10", {attr:{cx:210,cy:790}}, {attr:{cx:610,cy:370}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.17);
+      tl.fromTo("#n-pa10", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.17).to("#n-pa10", {opacity:0, duration:0.1}, 4.69);
+      tl.fromTo("#n-pa11", {attr:{cx:210,cy:790}}, {attr:{cx:610,cy:630}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.17);
+      tl.fromTo("#n-pa11", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.17).to("#n-pa11", {opacity:0, duration:0.1}, 4.69);
+      tl.fromTo("#n-pa12", {attr:{cx:210,cy:790}}, {attr:{cx:610,cy:890}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.17);
+      tl.fromTo("#n-pa12", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.17).to("#n-pa12", {opacity:0, duration:0.1}, 4.69);
+      tl.fromTo("#n-pb0", {attr:{cx:610,cy:370}}, {attr:{cx:1010,cy:630}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.85);
+      tl.fromTo("#n-pb0", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.85).to("#n-pb0", {opacity:0, duration:0.1}, 5.37);
+      tl.fromTo("#n-pb1", {attr:{cx:610,cy:630}}, {attr:{cx:1010,cy:630}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.85);
+      tl.fromTo("#n-pb1", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.85).to("#n-pb1", {opacity:0, duration:0.1}, 5.37);
+      tl.fromTo("#n-pb2", {attr:{cx:610,cy:890}}, {attr:{cx:1010,cy:630}, duration:0.6, ease:"power1.inOut", immediateRender:false}, 4.85);
+      tl.fromTo("#n-pb2", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 4.85).to("#n-pb2", {opacity:0, duration:0.1}, 5.37);
+      tl.to("#n-o", {scale:1.14, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 5.42).to("#n-o", {scale:1, duration:0.34, ease:"power3.out"}, 5.58);
+      tl.fromTo("#b", {"opacity":0}, {"opacity":1,"duration":0.4,"ease":"power2.out"}, 7.76);
+      tl.to("#b-gap", {"opacity":0,"duration":0.01,"ease":"power2.in"}, 0);
+      (() => { const o = { v: 0 }, el = document.querySelector("#n-o-t"); tl.to(o, { v: 22, duration: 0.5, ease: "power1.inOut", onUpdate() { el.textContent = o.v.toFixed(0) + "%"; } }, 11.54); })();
+      tl.to("#b-fill", {"attr":{"y":754.6,"height":129.4},"duration":0.6,"ease":"power2.inOut"}, 11.54);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":454.6},"duration":0.6,"ease":"power2.inOut"}, 11.54);
+      tl.fromTo("#b-guess", {"opacity":0}, {"opacity":1,"duration":0.35,"ease":"power2.out"}, 11.54);
+      tl.fromTo("#b-truth", {"opacity":0}, {"opacity":1,"duration":0.35,"ease":"power2.out"}, 14.21);
+      tl.to("#b-gap", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 16.94);
+      tl.to("#b-gap", {scale:1.05, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 19.8).to("#b-gap", {scale:1, duration:0.34, ease:"power3.out"}, 19.96);
+      tl.to("#b-gap", {scale:1.05, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 21.94).to("#b-gap", {scale:1, duration:0.34, ease:"power3.out"}, 22.1);
+      tl.set(["#n-pb0","#n-pb1","#n-pb2","#n-pa00","#n-pa01","#n-pa02","#n-pa10","#n-pa11","#n-pa12"], {attr:{fill:"#ee7d86"}}, 26.991);
+      tl.fromTo("#n-pb0", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:370}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.01);
+      tl.fromTo("#n-pb0", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.01).to("#n-pb0", {opacity:0, duration:0.1}, 27.68);
+      tl.fromTo("#n-pb1", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:630}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.01);
+      tl.fromTo("#n-pb1", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.01).to("#n-pb1", {opacity:0, duration:0.1}, 27.68);
+      tl.fromTo("#n-pb2", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:890}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.01);
+      tl.fromTo("#n-pb2", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.01).to("#n-pb2", {opacity:0, duration:0.1}, 27.68);
+      tl.fromTo("#n-pa00", {attr:{cx:610,cy:370}}, {attr:{cx:210,cy:470}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.84);
+      tl.fromTo("#n-pa00", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.84).to("#n-pa00", {opacity:0, duration:0.1}, 28.51);
+      tl.fromTo("#n-pa01", {attr:{cx:610,cy:630}}, {attr:{cx:210,cy:470}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.84);
+      tl.fromTo("#n-pa01", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.84).to("#n-pa01", {opacity:0, duration:0.1}, 28.51);
+      tl.fromTo("#n-pa02", {attr:{cx:610,cy:890}}, {attr:{cx:210,cy:470}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.84);
+      tl.fromTo("#n-pa02", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.84).to("#n-pa02", {opacity:0, duration:0.1}, 28.51);
+      tl.fromTo("#n-pa10", {attr:{cx:610,cy:370}}, {attr:{cx:210,cy:790}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.84);
+      tl.fromTo("#n-pa10", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.84).to("#n-pa10", {opacity:0, duration:0.1}, 28.51);
+      tl.fromTo("#n-pa11", {attr:{cx:610,cy:630}}, {attr:{cx:210,cy:790}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.84);
+      tl.fromTo("#n-pa11", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.84).to("#n-pa11", {opacity:0, duration:0.1}, 28.51);
+      tl.fromTo("#n-pa12", {attr:{cx:610,cy:890}}, {attr:{cx:210,cy:790}, duration:0.75, ease:"power1.inOut", immediateRender:false}, 27.84);
+      tl.fromTo("#n-pa12", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 27.84).to("#n-pa12", {opacity:0, duration:0.1}, 28.51);
+      tl.set(["#n-pb0","#n-pb1","#n-pb2","#n-pa00","#n-pa01","#n-pa02","#n-pa10","#n-pa11","#n-pa12"], {attr:{fill:"#f0c674"}}, 28.631);
+      tl.set(["#n-pb0","#n-pb1","#n-pb2","#n-pa00","#n-pa01","#n-pa02","#n-pa10","#n-pa11","#n-pa12"], {attr:{fill:"#ee7d86"}}, 30.051000000000002);
+      tl.fromTo("#n-pb0", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:370}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.07);
+      tl.fromTo("#n-pb0", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.07).to("#n-pb0", {opacity:0, duration:0.1}, 30.69);
+      tl.fromTo("#n-pb1", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:630}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.07);
+      tl.fromTo("#n-pb1", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.07).to("#n-pb1", {opacity:0, duration:0.1}, 30.69);
+      tl.fromTo("#n-pb2", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:890}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.07);
+      tl.fromTo("#n-pb2", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.07).to("#n-pb2", {opacity:0, duration:0.1}, 30.69);
+      tl.fromTo("#n-pa00", {attr:{cx:610,cy:370}}, {attr:{cx:210,cy:470}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.85);
+      tl.fromTo("#n-pa00", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.85).to("#n-pa00", {opacity:0, duration:0.1}, 31.47);
+      tl.fromTo("#n-pa01", {attr:{cx:610,cy:630}}, {attr:{cx:210,cy:470}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.85);
+      tl.fromTo("#n-pa01", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.85).to("#n-pa01", {opacity:0, duration:0.1}, 31.47);
+      tl.fromTo("#n-pa02", {attr:{cx:610,cy:890}}, {attr:{cx:210,cy:470}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.85);
+      tl.fromTo("#n-pa02", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.85).to("#n-pa02", {opacity:0, duration:0.1}, 31.47);
+      tl.fromTo("#n-pa10", {attr:{cx:610,cy:370}}, {attr:{cx:210,cy:790}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.85);
+      tl.fromTo("#n-pa10", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.85).to("#n-pa10", {opacity:0, duration:0.1}, 31.47);
+      tl.fromTo("#n-pa11", {attr:{cx:610,cy:630}}, {attr:{cx:210,cy:790}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.85);
+      tl.fromTo("#n-pa11", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.85).to("#n-pa11", {opacity:0, duration:0.1}, 31.47);
+      tl.fromTo("#n-pa12", {attr:{cx:610,cy:890}}, {attr:{cx:210,cy:790}, duration:0.7, ease:"power1.inOut", immediateRender:false}, 30.85);
+      tl.fromTo("#n-pa12", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 30.85).to("#n-pa12", {opacity:0, duration:0.1}, 31.47);
+      tl.set(["#n-pb0","#n-pb1","#n-pb2","#n-pa00","#n-pa01","#n-pa02","#n-pa10","#n-pa11","#n-pa12"], {attr:{fill:"#f0c674"}}, 31.591);
+      tl.to("#n-b0", {"attr":{"stroke-width":15},"duration":0.2,"ease":"power2.out","yoyo":true,"repeat":1}, 28.89);
+      tl.to("#n-b1", {"attr":{"stroke-width":15},"duration":0.2,"ease":"power2.out","yoyo":true,"repeat":1}, 29.01);
+      tl.to("#n-b2", {"attr":{"stroke-width":15},"duration":0.2,"ease":"power2.out","yoyo":true,"repeat":1}, 29.13);
+      tl.to("#net", {"opacity":0,"duration":0.3,"ease":"power2.in"}, 33.45);
+      tl.to("#b", {"opacity":0,"duration":0.3,"ease":"power2.in"}, 33.45);
+      tl.to("#b-truth", {"opacity":0,"duration":0.3,"ease":"power2.in"}, 33.45);
+      tl.to("#b-guess", {"opacity":0,"duration":0.3,"ease":"power2.in"}, 33.45);
+      tl.fromTo("#hl", {"strokeDashoffset":1,"opacity":0}, {"strokeDashoffset":0,"opacity":1,"duration":0.7,"ease":"power2.inOut"}, 33.7);
+      tl.fromTo("#ball", {"opacity":0,"scale":0.55,"transformOrigin":"50% 50%"}, {"opacity":1,"scale":1,"duration":0.42,"ease":"back.out(1.5)"}, 34.2);
+      tl.fromTo("#hill > text, #hill > circle:not(#ball)", {"opacity":0}, {"opacity":1,"duration":0.35,"ease":"power2.out"}, 34.24);
+      tl.to("#ball", {"attr":{"cx":480,"cy":556.3},"duration":0.42,"ease":"power2.inOut"}, 34.64);
+      tl.to("#ball", {"attr":{"cx":620,"cy":632.7},"duration":0.42,"ease":"power2.inOut"}, 35.58);
+      tl.to("#ball", {"attr":{"cx":750,"cy":694.8},"duration":0.42,"ease":"power2.inOut"}, 36.52);
+      tl.to("#ball", {"attr":{"cx":870,"cy":744},"duration":0.42,"ease":"power2.inOut"}, 37.46);
+      tl.to("#ball", {"attr":{"cx":980,"cy":781.9},"duration":0.42,"ease":"power2.inOut"}, 38.39);
+      tl.to("#ball", {"attr":{"cx":1080,"cy":809.8},"duration":0.42,"ease":"power2.inOut"}, 39.33);
+      tl.to("#ball", {"attr":{"cx":1170,"cy":829.1},"duration":0.42,"ease":"power2.inOut"}, 40.27);
+      tl.to("#ball", {"attr":{"cx":1240,"cy":839.6},"duration":0.42,"ease":"power2.inOut"}, 41.21);
+      tl.to("#ball", {"attr":{"cx":1290,"cy":844.4},"duration":0.42,"ease":"power2.inOut"}, 42.14);
+      tl.to("#ball", {"attr":{"cx":1320,"cy":845.8},"duration":0.42,"ease":"power2.inOut"}, 43.08);
+      tl.to("#hill", {"opacity":0,"duration":0.25,"ease":"power2.in"}, 44.29);
+      tl.to("#net", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 44.54);
+      tl.to("#b, #b-truth, #b-guess", {"opacity":1,"duration":0.3,"ease":"power2.inOut"}, 44.54);
+      tl.fromTo("#rc", {"opacity":0}, {"opacity":1,"duration":0.35,"ease":"power2.out"}, 44.64);
+      tl.fromTo("#n-pa00", {attr:{cx:210,cy:470}}, {attr:{cx:610,cy:370}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 44.64);
+      tl.fromTo("#n-pa00", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 44.64).to("#n-pa00", {opacity:0, duration:0.1}, 44.91);
+      tl.fromTo("#n-pa01", {attr:{cx:210,cy:470}}, {attr:{cx:610,cy:630}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 44.64);
+      tl.fromTo("#n-pa01", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 44.64).to("#n-pa01", {opacity:0, duration:0.1}, 44.91);
+      tl.fromTo("#n-pa02", {attr:{cx:210,cy:470}}, {attr:{cx:610,cy:890}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 44.64);
+      tl.fromTo("#n-pa02", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 44.64).to("#n-pa02", {opacity:0, duration:0.1}, 44.91);
+      tl.fromTo("#n-pa10", {attr:{cx:210,cy:790}}, {attr:{cx:610,cy:370}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 44.64);
+      tl.fromTo("#n-pa10", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 44.64).to("#n-pa10", {opacity:0, duration:0.1}, 44.91);
+      tl.fromTo("#n-pa11", {attr:{cx:210,cy:790}}, {attr:{cx:610,cy:630}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 44.64);
+      tl.fromTo("#n-pa11", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 44.64).to("#n-pa11", {opacity:0, duration:0.1}, 44.91);
+      tl.fromTo("#n-pa12", {attr:{cx:210,cy:790}}, {attr:{cx:610,cy:890}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 44.64);
+      tl.fromTo("#n-pa12", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 44.64).to("#n-pa12", {opacity:0, duration:0.1}, 44.91);
+      tl.fromTo("#n-pb0", {attr:{cx:610,cy:370}}, {attr:{cx:1010,cy:630}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 45.07);
+      tl.fromTo("#n-pb0", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 45.07).to("#n-pb0", {opacity:0, duration:0.1}, 45.34);
+      tl.fromTo("#n-pb1", {attr:{cx:610,cy:630}}, {attr:{cx:1010,cy:630}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 45.07);
+      tl.fromTo("#n-pb1", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 45.07).to("#n-pb1", {opacity:0, duration:0.1}, 45.34);
+      tl.fromTo("#n-pb2", {attr:{cx:610,cy:890}}, {attr:{cx:1010,cy:630}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 45.07);
+      tl.fromTo("#n-pb2", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 45.07).to("#n-pb2", {opacity:0, duration:0.1}, 45.34);
+      tl.set(["#n-pb0","#n-pb1","#n-pb2","#n-pa00","#n-pa01","#n-pa02","#n-pa10","#n-pa11","#n-pa12"], {attr:{fill:"#ee7d86"}}, 45.696999999999996);
+      tl.fromTo("#n-pb0", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:370}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 45.72);
+      tl.fromTo("#n-pb0", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 45.72).to("#n-pb0", {opacity:0, duration:0.1}, 45.99);
+      tl.fromTo("#n-pb1", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:630}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 45.72);
+      tl.fromTo("#n-pb1", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 45.72).to("#n-pb1", {opacity:0, duration:0.1}, 45.99);
+      tl.fromTo("#n-pb2", {attr:{cx:1010,cy:630}}, {attr:{cx:610,cy:890}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 45.72);
+      tl.fromTo("#n-pb2", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 45.72).to("#n-pb2", {opacity:0, duration:0.1}, 45.99);
+      tl.fromTo("#n-pa00", {attr:{cx:610,cy:370}}, {attr:{cx:210,cy:470}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 46.15);
+      tl.fromTo("#n-pa00", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 46.15).to("#n-pa00", {opacity:0, duration:0.1}, 46.42);
+      tl.fromTo("#n-pa01", {attr:{cx:610,cy:630}}, {attr:{cx:210,cy:470}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 46.15);
+      tl.fromTo("#n-pa01", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 46.15).to("#n-pa01", {opacity:0, duration:0.1}, 46.42);
+      tl.fromTo("#n-pa02", {attr:{cx:610,cy:890}}, {attr:{cx:210,cy:470}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 46.15);
+      tl.fromTo("#n-pa02", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 46.15).to("#n-pa02", {opacity:0, duration:0.1}, 46.42);
+      tl.fromTo("#n-pa10", {attr:{cx:610,cy:370}}, {attr:{cx:210,cy:790}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 46.15);
+      tl.fromTo("#n-pa10", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 46.15).to("#n-pa10", {opacity:0, duration:0.1}, 46.42);
+      tl.fromTo("#n-pa11", {attr:{cx:610,cy:630}}, {attr:{cx:210,cy:790}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 46.15);
+      tl.fromTo("#n-pa11", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 46.15).to("#n-pa11", {opacity:0, duration:0.1}, 46.42);
+      tl.fromTo("#n-pa12", {attr:{cx:610,cy:890}}, {attr:{cx:210,cy:790}, duration:0.35, ease:"power1.inOut", immediateRender:false}, 46.15);
+      tl.fromTo("#n-pa12", {opacity:0}, {opacity:1, duration:0.08, immediateRender:false}, 46.15).to("#n-pa12", {opacity:0, duration:0.1}, 46.42);
+      tl.set(["#n-pb0","#n-pb1","#n-pb2","#n-pa00","#n-pa01","#n-pa02","#n-pa10","#n-pa11","#n-pa12"], {attr:{fill:"#f0c674"}}, 46.537);
+      tl.set("#rt", { textContent: "round 2" }, 47.84);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":7.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":3.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":5.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":3.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-a12", {"stroke":"#58c4dd","attr":{"stroke-width":3.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-b0", {"stroke":"#ee7d86","attr":{"stroke-width":3.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":4.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":5.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#b-fill", {"attr":{"y":677.6,"height":206.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":377.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 47.84);
+      tl.set("#n-o-t", { textContent: "35%" }, 48.06);
+      tl.set("#b-gt", { textContent: "guess 35%" }, 48.06);
+      tl.set("#rt", { textContent: "round 5" }, 48.4);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":6.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":4.2},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":3.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":4.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-a12", {"stroke":"#58c4dd","attr":{"stroke-width":2.8},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-b0", {"stroke":"#ee7d86","attr":{"stroke-width":2.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":4.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#b-fill", {"attr":{"y":578.2,"height":305.8},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":278.2},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.4);
+      tl.set("#n-o-t", { textContent: "52%" }, 48.63);
+      tl.set("#b-gt", { textContent: "guess 52%" }, 48.63);
+      tl.set("#rt", { textContent: "round 10" }, 48.97);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":5.8},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":5.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":7.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":4.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":5.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-a12", {"stroke":"#ee7d86","attr":{"stroke-width":3.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-b0", {"stroke":"#58c4dd","attr":{"stroke-width":3.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":4.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":5.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#b-fill", {"attr":{"y":529.4,"height":354.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":229.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 48.97);
+      tl.set("#n-o-t", { textContent: "60%" }, 49.19);
+      tl.set("#b-gt", { textContent: "guess 60%" }, 49.19);
+      tl.set("#rt", { textContent: "round 20" }, 49.53);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":7.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":7.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":9.8},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":8.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-a12", {"stroke":"#ee7d86","attr":{"stroke-width":6.2},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-b0", {"stroke":"#58c4dd","attr":{"stroke-width":4.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":7.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":7.8},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#b-fill", {"attr":{"y":541.8,"height":342.2},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":241.8},"duration":0.4519999999999996,"ease":"power2.inOut"}, 49.53);
+      tl.set("#n-o-t", { textContent: "58%" }, 49.76);
+      tl.set("#b-gt", { textContent: "guess 58%" }, 49.76);
+      tl.set("#rt", { textContent: "round 40" }, 50.1);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":12.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":10.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":12.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-a10", {"stroke":"#58c4dd","attr":{"stroke-width":6.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":12.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-a12", {"stroke":"#ee7d86","attr":{"stroke-width":9.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-b0", {"stroke":"#58c4dd","attr":{"stroke-width":7.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":10.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":11.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#b-fill", {"attr":{"y":369.5,"height":514.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":69.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.1);
+      tl.set("#n-o-t", { textContent: "88%" }, 50.32);
+      tl.set("#b-gt", { textContent: "guess 88%" }, 50.32);
+      tl.set("#rt", { textContent: "round 80" }, 50.66);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":7.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":14.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":3.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-a12", {"stroke":"#ee7d86","attr":{"stroke-width":9.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-b0", {"stroke":"#58c4dd","attr":{"stroke-width":10.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":14.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":14.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#b-fill", {"attr":{"y":325.4,"height":558.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":25.4},"duration":0.4519999999999996,"ease":"power2.inOut"}, 50.66);
+      tl.set("#n-o-t", { textContent: "95%" }, 50.89);
+      tl.set("#b-gt", { textContent: "guess 95%" }, 50.89);
+      tl.set("#rt", { textContent: "round 120" }, 51.23);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":6.5},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":6.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-a12", {"stroke":"#ee7d86","attr":{"stroke-width":8.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-b0", {"stroke":"#58c4dd","attr":{"stroke-width":13.6},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#b-fill", {"attr":{"y":310.1,"height":573.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":10.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.23);
+      tl.set("#n-o-t", { textContent: "98%" }, 51.45);
+      tl.set("#b-gt", { textContent: "guess 98%" }, 51.45);
+      tl.set("#rt", { textContent: "round 200" }, 51.79);
+      tl.to("#n-a00", {"stroke":"#58c4dd","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-a01", {"stroke":"#ee7d86","attr":{"stroke-width":7.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-a02", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-a10", {"stroke":"#ee7d86","attr":{"stroke-width":7.9},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-a11", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-a12", {"stroke":"#ee7d86","attr":{"stroke-width":7.1},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-b0", {"stroke":"#58c4dd","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-b1", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#n-b2", {"stroke":"#ee7d86","attr":{"stroke-width":15.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#b-fill", {"attr":{"y":301.3,"height":582.7},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.to("#b-gapr", {"attr":{"y":298,"height":1.3},"duration":0.4519999999999996,"ease":"power2.inOut"}, 51.79);
+      tl.set("#n-o-t", { textContent: "99%" }, 52.02);
+      tl.set("#b-gt", { textContent: "guess 99%" }, 52.02);
+      tl.to("#n-o-c", {"fill":"#1f4a33","stroke":"#7fd19b","duration":0.4,"ease":"power2.inOut"}, 51.96);
+      tl.to("#n-o", {scale:1.14, transformOrigin:"50% 50%", duration:0.16, ease:"power2.out"}, 52.36).to("#n-o", {scale:1, duration:0.34, ease:"power3.out"}, 52.52);
+      // subtitles: each word lights up as it is spoken
+      tl.set("#cap-1", {opacity:1}, 0.15).set("#cap-1", {opacity:0}, 2.05);
+      tl.fromTo("#cap-1-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.22);
+      tl.fromTo("#cap-1-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.32);
+      tl.fromTo("#cap-1-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.46);
+      tl.fromTo("#cap-1-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 0.9);
+      tl.fromTo("#cap-1-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 1.5);
+      tl.set("#cap-2", {opacity:1}, 2.05).set("#cap-2", {opacity:0}, 4.07);
+      tl.fromTo("#cap-2-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 2.12);
+      tl.fromTo("#cap-2-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 2.84);
+      tl.fromTo("#cap-2-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 3.2);
+      tl.fromTo("#cap-2-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 3.54);
+      tl.set("#cap-3", {opacity:1}, 4.07).set("#cap-3", {opacity:0}, 7.67);
+      tl.fromTo("#cap-3-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 4.14);
+      tl.fromTo("#cap-3-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 4.92);
+      tl.fromTo("#cap-3-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 5.12);
+      tl.fromTo("#cap-3-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 5.42);
+      tl.fromTo("#cap-3-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 5.82);
+      tl.fromTo("#cap-3-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 6.22);
+      tl.fromTo("#cap-3-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 6.56);
+      tl.set("#cap-4", {opacity:1}, 7.67).set("#cap-4", {opacity:0}, 10.14);
+      tl.fromTo("#cap-4-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 7.73);
+      tl.fromTo("#cap-4-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 7.83);
+      tl.fromTo("#cap-4-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 8.02);
+      tl.fromTo("#cap-4-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 8.18);
+      tl.fromTo("#cap-4-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 8.62);
+      tl.fromTo("#cap-4-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 9.16);
+      tl.fromTo("#cap-4-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 9.4);
+      tl.set("#cap-5", {opacity:1}, 10.14).set("#cap-5", {opacity:0}, 12.96);
+      tl.fromTo("#cap-5-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 10.21);
+      tl.fromTo("#cap-5-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 10.86);
+      tl.fromTo("#cap-5-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 11.16);
+      tl.fromTo("#cap-5-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 11.52);
+      tl.set("#cap-6", {opacity:1}, 12.96).set("#cap-6", {opacity:0}, 16.72);
+      tl.fromTo("#cap-6-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 13.04);
+      tl.fromTo("#cap-6-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 14.18);
+      tl.fromTo("#cap-6-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 14.4);
+      tl.fromTo("#cap-6-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 14.88);
+      tl.fromTo("#cap-6-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 15.42);
+      tl.set("#cap-7", {opacity:1}, 16.74).set("#cap-7", {opacity:0}, 18.52);
+      tl.fromTo("#cap-7-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 16.81);
+      tl.fromTo("#cap-7-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 16.91);
+      tl.fromTo("#cap-7-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 17.09);
+      tl.fromTo("#cap-7-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 17.53);
+      tl.fromTo("#cap-7-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 17.95);
+      tl.fromTo("#cap-7-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 18.25);
+      tl.set("#cap-8", {opacity:1}, 18.52).set("#cap-8", {opacity:0}, 20.44);
+      tl.fromTo("#cap-8-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 18.59);
+      tl.fromTo("#cap-8-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 19.21);
+      tl.fromTo("#cap-8-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 19.53);
+      tl.fromTo("#cap-8-3", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 19.77);
+      tl.set("#cap-9", {opacity:1}, 20.44).set("#cap-9", {opacity:0}, 23.87);
+      tl.fromTo("#cap-9-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 20.51);
+      tl.fromTo("#cap-9-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 21.15);
+      tl.fromTo("#cap-9-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 21.91);
+      tl.fromTo("#cap-9-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 22.55);
+      tl.set("#cap-10", {opacity:1}, 23.87).set("#cap-10", {opacity:0}, 26.59);
+      tl.fromTo("#cap-10-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 23.94);
+      tl.fromTo("#cap-10-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 24.04);
+      tl.fromTo("#cap-10-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 24.14);
+      tl.fromTo("#cap-10-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 24.44);
+      tl.fromTo("#cap-10-4", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 24.76);
+      tl.set("#cap-11", {opacity:1}, 26.59).set("#cap-11", {opacity:0}, 28.41);
+      tl.fromTo("#cap-11-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 26.66);
+      tl.fromTo("#cap-11-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 26.98);
+      tl.fromTo("#cap-11-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 27.14);
+      tl.fromTo("#cap-11-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 27.58);
+      tl.fromTo("#cap-11-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 27.98);
+      tl.fromTo("#cap-11-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 28.12);
+      tl.set("#cap-12", {opacity:1}, 28.41).set("#cap-12", {opacity:0}, 29.97);
+      tl.fromTo("#cap-12-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 28.48);
+      tl.fromTo("#cap-12-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 28.86);
+      tl.fromTo("#cap-12-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 29.18);
+      tl.fromTo("#cap-12-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 29.54);
+      tl.set("#cap-13", {opacity:1}, 29.97).set("#cap-13", {opacity:0}, 33.64);
+      tl.fromTo("#cap-13-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 30.04);
+      tl.fromTo("#cap-13-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 30.54);
+      tl.fromTo("#cap-13-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 30.96);
+      tl.fromTo("#cap-13-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 31.42);
+      tl.fromTo("#cap-13-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 31.66);
+      tl.fromTo("#cap-13-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 32.1);
+      tl.fromTo("#cap-13-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 32.62);
+      tl.set("#cap-14", {opacity:1}, 33.64).set("#cap-14", {opacity:0}, 35.41);
+      tl.fromTo("#cap-14-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 33.71);
+      tl.fromTo("#cap-14-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 33.81);
+      tl.fromTo("#cap-14-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 34.03);
+      tl.fromTo("#cap-14-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 34.34);
+      tl.fromTo("#cap-14-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 34.63);
+      tl.fromTo("#cap-14-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 34.85);
+      tl.fromTo("#cap-14-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.12);
+      tl.set("#cap-15", {opacity:1}, 35.41).set("#cap-15", {opacity:0}, 37.68);
+      tl.fromTo("#cap-15-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.48);
+      tl.fromTo("#cap-15-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.8);
+      tl.fromTo("#cap-15-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 35.89);
+      tl.fromTo("#cap-15-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 36.3);
+      tl.fromTo("#cap-15-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 36.62);
+      tl.fromTo("#cap-15-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 37.03);
+      tl.fromTo("#cap-15-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 37.2);
+      tl.set("#cap-16", {opacity:1}, 37.68).set("#cap-16", {opacity:0}, 40.14);
+      tl.fromTo("#cap-16-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 37.75);
+      tl.fromTo("#cap-16-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 38.38);
+      tl.fromTo("#cap-16-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 38.53);
+      tl.fromTo("#cap-16-3", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 38.85);
+      tl.fromTo("#cap-16-4", {color:"#99a1b0"}, {color:"#f0c674", duration:0.1}, 39.25);
+      tl.set("#cap-17", {opacity:1}, 40.14).set("#cap-17", {opacity:0}, 44.54);
+      tl.fromTo("#cap-17-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 40.21);
+      tl.fromTo("#cap-17-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 40.84);
+      tl.fromTo("#cap-17-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 41.25);
+      tl.fromTo("#cap-17-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 41.95);
+      tl.fromTo("#cap-17-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 42.41);
+      tl.fromTo("#cap-17-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 42.77);
+      tl.fromTo("#cap-17-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 43.16);
+      tl.fromTo("#cap-17-7", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 43.44);
+      tl.fromTo("#cap-17-8", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 43.55);
+      tl.set("#cap-18", {opacity:1}, 44.54).set("#cap-18", {opacity:0}, 47.74);
+      tl.fromTo("#cap-18-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 44.61);
+      tl.fromTo("#cap-18-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 45.01);
+      tl.fromTo("#cap-18-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 45.69);
+      tl.fromTo("#cap-18-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 46.15);
+      tl.fromTo("#cap-18-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 46.75);
+      tl.set("#cap-19", {opacity:1}, 47.74).set("#cap-19", {opacity:0}, 49.68);
+      tl.fromTo("#cap-19-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 47.81);
+      tl.fromTo("#cap-19-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 48.15);
+      tl.fromTo("#cap-19-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 48.57);
+      tl.fromTo("#cap-19-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 49.03);
+      tl.fromTo("#cap-19-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 49.31);
+      tl.set("#cap-20", {opacity:1}, 49.68).set("#cap-20", {opacity:0}, 53.32);
+      tl.fromTo("#cap-20-0", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 49.75);
+      tl.fromTo("#cap-20-1", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 50.41);
+      tl.fromTo("#cap-20-2", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 50.69);
+      tl.fromTo("#cap-20-3", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 51.09);
+      tl.fromTo("#cap-20-4", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 51.55);
+      tl.fromTo("#cap-20-5", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 51.91);
+      tl.fromTo("#cap-20-6", {color:"#99a1b0"}, {color:"#f4f4f5", duration:0.1}, 52.13);
+      tl.set({}, {}, 53.87);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["how-it-learns"] = tl;
+    </script>
+  </body>
+</html>

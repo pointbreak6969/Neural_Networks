@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 32px 76px 118px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      color: #f4f4f5;
+    }
+    .s5-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: #58c4dd;
+    }
+    .s5-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+    }
+    .s5-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #101013;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .s5-mid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .s5-card {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .s5-eq {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #58c4dd;
+      background: #09090b;
+      border: 1px solid rgba(88, 196, 221, 0.35);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .s5-ln {
+      background: #0c0c10;
+      border: 1px solid rgba(180, 151, 231, 0.4);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .s5-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      font-size: 16px;
+      color: #d4d4d8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="step5" data-width="1280" data-height="720">
+    <div id="s5-header" class="s5-top">
+      <div>
+        <div class="s5-kicker">LESSON 06 · INTERNAL NORMALIZATION</div>
+        <h1 class="s5-title">BatchNorm Halos &amp; LayerNorm Stability</h1>
+      </div>
+      <div class="s5-pill">NETWORK TAB · NORMALIZATION</div>
+    </div>
+
+    <div class="s5-mid">
+      <div class="s5-card">
+        <svg width="560" height="310" viewBox="0 0 560 310" fill="none">
+          <!-- Axis -->
+          <line x1="30" y1="250" x2="530" y2="250" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+          <line x1="280" y1="30" x2="280" y2="264" stroke="rgba(255,255,255,0.2)" stroke-dasharray="5 4" stroke-width="1.5" />
+          <text x="280" y="286" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono" font-size="14">μ = 0</text>
+
+          <!-- Shifted/Drifting Raw Distribution (Coral) -->
+          <g id="s5-raw-dist">
+            <path d="M 285 250 Q 345 245, 385 180 Q 425 110, 460 185 Q 485 242, 520 250" stroke="#e06c75" stroke-width="3" fill="rgba(224,108,117,0.16)" />
+            <text x="415" y="128" text-anchor="middle" fill="#e06c75" font-family="JetBrains Mono" font-size="14">Drifting Raw z</text>
+          </g>
+
+          <!-- Centered BatchNorm Distribution (Cyan) -->
+          <g id="s5-bn-dist">
+            <path d="M 140 250 Q 210 242, 245 112 Q 280 28, 315 112 Q 350 242, 420 250" stroke="#58c4dd" stroke-width="3.5" fill="rgba(88,196,221,0.18)" />
+            <text x="280" y="42" text-anchor="middle" fill="#58c4dd" font-family="JetBrains Mono" font-size="15" font-weight="700">Normalized ẑ (μ=0, σ²=1)</text>
+          </g>
+
+          <!-- Glowing Astrolabe BatchNorm Neuron Orb -->
+          <g id="s5-orb">
+            <circle cx="105" cy="128" r="34" fill="#181c24" stroke="#f0c674" stroke-width="3" />
+            <ellipse cx="105" cy="128" rx="56" ry="18" stroke="#58c4dd" stroke-width="3" fill="none" />
+            <text x="105" y="133" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono" font-size="15" font-weight="700">h·BN</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="s5-card">
+        <div id="s5-eq1" class="s5-eq">ẑ = (z − μ_B) / √(σ²_B + ε)</div>
+        <div id="s5-eq2" class="s5-eq" style="color:#f0c674;border-color:rgba(240,198,116,0.4);">z̃ = γ · ẑ + β</div>
+        <p style="font-size:15px;color:#d4d4d8;line-height:1.5;">
+          Learnable <strong style="color:#f0c674;">γ (scale)</strong> and <strong style="color:#f0c674;">β (shift)</strong> preserve full expressive power while smoothing the optimization landscape.
+        </p>
+        <div id="s5-ln-box" class="s5-ln">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#b497e7;font-weight:700;">Violet LayerNorm Option</div>
+          <div style="font-size:14px;color:#a1a1aa;margin-top:4px;">Normalizes across neurons inside each sample independently — zero batch-size dependence.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s5-foot" class="s5-foot">
+      <div>Toggle Normalization: Off · BatchNorm (Cyan Halos) · LayerNorm (Violet Frames)</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:#58c4dd;">Bias b cancels in BN!</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-header", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s5-orb", { opacity: 0, scale: 0.7, transformOrigin: "105px 128px" }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 1.1);
+    tl.fromTo("#s5-raw-dist", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.6);
+    tl.fromTo("#s5-bn-dist", { opacity: 0, scaleY: 0.2, transformOrigin: "280px 250px" }, { opacity: 1, scaleY: 1, duration: 0.85, ease: "power3.out" }, 4.9);
+    tl.fromTo("#s5-eq1", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 5.3);
+    tl.fromTo("#s5-eq2", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 8.3);
+    tl.fromTo("#s5-ln-box", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.6);
+    tl.fromTo("#s5-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 14.0);
+    window.__timelines["step5"] = tl;
+  </script>
+</template>
